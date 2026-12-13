@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { JobModal } from "@/components/JobModal";
 import { MODAL_API_URL, isAllowedEmail } from "@/lib/config";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, getSupabaseEnv } from "@/lib/supabase/client";
 
 export default function GeneratePage() {
   const router = useRouter();
@@ -23,6 +23,15 @@ export default function GeneratePage() {
       setError(`ログイン完了に失敗: ${params.get("msg") || "unknown"}`);
     } else if (auth === "missing_code") {
       setError("ログインの戻りに code がありません（Redirect URL を確認）");
+    }
+
+    if (!getSupabaseEnv()) {
+      setError(
+        "Supabase 環境変数が未設定です。Vercel Production に NEXT_PUBLIC_SUPABASE_URL / ANON_KEY を入れて Redeploy してください。",
+      );
+      return () => {
+        if (closeTimer.current) window.clearTimeout(closeTimer.current);
+      };
     }
 
     const supabase = createClient();

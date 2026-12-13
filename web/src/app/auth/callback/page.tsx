@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, getSupabaseEnv } from "@/lib/supabase/client";
 
 export default function AuthCallbackPage() {
   const router = useRouter();
@@ -11,6 +11,14 @@ export default function AuthCallbackPage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      if (!getSupabaseEnv()) {
+        setMsg("Supabase 環境変数が未設定です");
+        router.replace(
+          "/generate?auth=exchange_failed&msg=" +
+            encodeURIComponent("Supabase env missing on Vercel"),
+        );
+        return;
+      }
       const supabase = createClient();
       const params = new URLSearchParams(window.location.search);
       const code = params.get("code");

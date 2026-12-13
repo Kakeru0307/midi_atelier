@@ -1,6 +1,6 @@
 "use client";
 
-import { createBrowserClient, type SupabaseClient } from "@supabase/ssr";
+import { createBrowserClient } from "@supabase/ssr";
 
 export function getSupabaseEnv(): { url: string; key: string } | null {
   const url = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
@@ -9,7 +9,7 @@ export function getSupabaseEnv(): { url: string; key: string } | null {
   return { url, key };
 }
 
-export function createClient(): SupabaseClient {
+export function createClient() {
   const env = getSupabaseEnv();
   if (!env) {
     throw new Error(

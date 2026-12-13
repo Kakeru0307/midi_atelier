@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, getSupabaseEnv } from "@/lib/supabase/client";
 import { isAllowedEmail } from "@/lib/config";
 import type { Generation } from "@/lib/types";
 
@@ -13,6 +13,12 @@ export default function HistoryPage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
+      if (!getSupabaseEnv()) {
+        setError(
+          "Supabase 環境変数が未設定です。Vercel Production に NEXT_PUBLIC_SUPABASE_URL / ANON_KEY を入れて Redeploy してください。",
+        );
+        return;
+      }
       const supabase = createClient();
       const { data: sessionData } = await supabase.auth.getSession();
       const email = sessionData.session?.user.email;
