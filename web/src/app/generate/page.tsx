@@ -183,48 +183,49 @@ export default function GeneratePage() {
                 </linearGradient>
               </defs>
 
-              {/* camel-back top rail */}
+              {/*
+                外枠を一本でつなぐ（天のアーチ ↔ 左右 ↔ 下桟）。
+                アーチ間の谷は浅く（深いすき間にしない）。
+              */}
               <path
-                d="M48 108
-                   C78 38 148 14 218 32
-                   C258 42 288 68 320 68
-                   C352 68 382 42 422 32
-                   C492 14 562 38 592 108
-                   L568 108
-                   C542 62 492 46 432 54
-                   C392 60 362 84 320 84
-                   C278 84 248 60 208 54
-                   C148 46 98 62 72 108
-                   Z"
                 fill="url(#woodFace)"
+                d="M52 300
+                   L52 112
+                   C52 112 70 48 140 36
+                   C200 26 250 48 280 58
+                   C300 64 310 66 320 66
+                   C330 66 340 64 360 58
+                   C390 48 440 26 500 36
+                   C570 48 588 112 588 112
+                   L588 300
+                   L568 300
+                   L568 118
+                   C568 118 556 78 508 68
+                   C460 58 410 78 380 86
+                   C355 92 335 94 320 94
+                   C305 94 285 92 260 86
+                   C230 78 180 58 132 68
+                   C84 78 72 118 72 118
+                   L72 300
+                   Z"
               />
 
-              {/* left / right side rails（すき間の枠だけ。中は抜く） */}
-              <path
-                d="M52 108 L72 108 L72 300 L52 300 Z"
-                fill="url(#woodSide)"
-              />
-              <path
-                d="M568 108 L588 108 L588 300 L568 300 Z"
-                fill="url(#woodSide)"
-              />
-
-              {/* vertical slats: 中央1 + 左右3（参考どおりすき間あり） */}
-              <rect x="310" y="100" width="20" height="204" rx="2" fill="url(#woodFace)" />
-              {[98, 158, 218, 402, 462, 522].map((x) => (
+              {/* vertical slats: 中央 + 左右3。上下の枠に食い込ませてつなぐ */}
+              <rect x="310" y="88" width="20" height="214" rx="1" fill="url(#woodFace)" />
+              {[102, 162, 222, 398, 458, 518].map((x) => (
                 <rect
                   key={x}
                   x={x}
-                  y={112}
-                  width="16"
-                  height="188"
-                  rx="2"
+                  y={100}
+                  width="15"
+                  height="198"
+                  rx="1"
                   fill="url(#woodFace)"
                 />
               ))}
 
-              {/* bottom crossbar under slats */}
-              <rect x="52" y="296" width="536" height="14" fill="url(#woodFace)" />
+              {/* bottom crossbar（側枠と一体に見える帯） */}
+              <rect x="52" y="292" width="536" height="16" fill="url(#woodFace)" />
 
               {/* protruding lip — 載せる面（こちらから見える） */}
               <path
