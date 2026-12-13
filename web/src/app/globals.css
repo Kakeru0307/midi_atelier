@@ -172,20 +172,20 @@ a {
 }
 
 .stand-stage-scroll .score-sheet {
-  left: 8%;
-  right: 8%;
-  top: 30.5%;
-  /* 棚面に少し食い込ませ、前面は丸出し */
-  bottom: 1.35rem;
+  /* 後ろの木の面が左右・上に必ず見える余白 */
+  left: 18%;
+  right: 18%;
+  top: 36%;
+  bottom: 1.55rem;
   --staff-gap: 9px;
   --system-gap: 1.55rem;
-  padding: 1.1rem 1.35rem 1rem;
+  padding: 1rem 1.2rem 0.9rem;
   font-size: 1.05em;
 }
 
 .stand-stage-scroll .desk-lip {
-  left: 4.5%;
-  right: 4.5%;
+  left: 10%;
+  right: 10%;
   bottom: 0;
   grid-template-rows: 0.65rem 1.55rem;
 }
@@ -307,11 +307,11 @@ a {
   --staff-gap: 7px;
   --system-gap: 1.35rem;
   position: absolute;
-  left: 9.5%;
-  right: 9.5%;
-  top: 30.5%;
-  /* face 高さより少し下げて棚に載せる。face は下に露出 */
-  bottom: 1.35rem;
+  left: 18%;
+  right: 18%;
+  top: 36%;
+  /* 棚に載せ、後ろ板の面を周りに残す */
+  bottom: 1.5rem;
   z-index: 4;
   margin: 0;
   min-height: 0;
@@ -619,25 +619,25 @@ a {
   .score-sheet {
     --staff-gap: 9px;
     --system-gap: 1.6rem;
-    left: 9.5%;
-    right: 9.5%;
-    top: 30.5%;
-    bottom: 1.4rem;
+    left: 18%;
+    right: 18%;
+    top: 36%;
+    bottom: 1.5rem;
     padding: 1.1rem 1.35rem 0.95rem;
     transform: none;
   }
   .stand-stage-scroll .score-sheet {
-    left: 8%;
-    right: 8%;
-    top: 30%;
-    bottom: 1.4rem;
+    left: 18%;
+    right: 18%;
+    top: 35%;
+    bottom: 1.55rem;
     --staff-gap: 11px;
     --system-gap: 1.85rem;
-    padding: 1.35rem 1.75rem 1.2rem;
+    padding: 1.25rem 1.5rem 1.1rem;
   }
   .stand-stage-scroll .desk-lip {
-    left: 4.5%;
-    right: 4.5%;
+    left: 10%;
+    right: 10%;
     bottom: 0;
     grid-template-rows: 0.65rem 1.6rem;
   }
@@ -669,18 +669,18 @@ a {
 @media (max-width: 520px) {
   .desk-rack { transform: none; }
   .score-sheet {
-    left: 8%;
-    right: 8%;
-    top: 27%;
-    bottom: 1.2rem;
+    left: 13%;
+    right: 13%;
+    top: 32%;
+    bottom: 1.35rem;
     padding: 0.7rem 0.7rem 0.65rem;
     transform: none;
   }
   .desk-lip {
-    left: 5%;
-    right: 5%;
+    left: 7%;
+    right: 7%;
     bottom: 0;
-    grid-template-rows: 0.4rem 1.2rem;
+    grid-template-rows: 0.45rem 1.35rem;
   }
   .score-prompt {
     font-size: 1.2rem;
