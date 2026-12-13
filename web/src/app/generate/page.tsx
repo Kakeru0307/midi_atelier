@@ -216,45 +216,50 @@ export default function GeneratePage() {
                       </>
                     ) : null}
                   </div>
-                  {/* SVG: 五線ちょうど5本＋小節線4区画（縦に全段揃い） */}
+                  {/* 五線=5本固定。小節=4つ。線は等間隔 */}
                   <svg
                     className="score-staff-svg"
-                    viewBox="0 0 400 36"
+                    viewBox="0 0 400 40"
                     preserveAspectRatio="none"
+                    shapeRendering="crispEdges"
                   >
-                    {[4, 11, 18, 25, 32].map((y) => (
+                    {[0, 10, 20, 30, 40].map((y) => (
                       <line
                         key={`h${y}`}
-                        x1="0"
-                        y1={y}
-                        x2="400"
-                        y2={y}
-                        className="score-staff-h"
+                        x1="0.5"
+                        y1={y === 0 ? 0.5 : y === 40 ? 39.5 : y}
+                        x2="399.5"
+                        y2={y === 0 ? 0.5 : y === 40 ? 39.5 : y}
+                        stroke="currentColor"
+                        strokeWidth="1"
                       />
                     ))}
-                    {[0, 100, 200, 300].map((x) => (
+                    {[0.5, 100, 200, 300].map((x) => (
                       <line
                         key={`v${x}`}
                         x1={x}
-                        y1="4"
+                        y1="0.5"
                         x2={x}
-                        y2="32"
-                        className="score-staff-v"
+                        y2="39.5"
+                        stroke="currentColor"
+                        strokeWidth="1"
                       />
                     ))}
                     <line
-                      x1="394"
-                      y1="4"
-                      x2="394"
-                      y2="32"
-                      className="score-staff-v"
+                      x1="396"
+                      y1="0.5"
+                      x2="396"
+                      y2="39.5"
+                      stroke="currentColor"
+                      strokeWidth="1"
                     />
                     <line
-                      x1="398.5"
-                      y1="4"
-                      x2="398.5"
-                      y2="32"
-                      className="score-staff-v score-staff-v-thick"
+                      x1="399"
+                      y1="0.5"
+                      x2="399"
+                      y2="39.5"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
                     />
                   </svg>
                 </div>

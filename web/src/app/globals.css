@@ -568,24 +568,15 @@ a {
 .score-staff-svg {
   display: block;
   width: 100%;
-  height: calc(var(--staff-gap) * 4 + 8px);
+  height: 2.35rem;
+  color: color-mix(in srgb, var(--ink) 80%, #4a463e);
   overflow: visible;
 }
 
-.score-staff-h {
-  stroke: color-mix(in srgb, var(--ink) 78%, #4a463e);
-  stroke-width: 1.15;
-  vector-effect: non-scaling-stroke;
-}
-
-.score-staff-v {
-  stroke: color-mix(in srgb, var(--ink) 82%, #4a463e);
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-}
-
-.score-staff-v-thick {
-  stroke-width: 2.6;
+@media (min-width: 900px) {
+  .stand-stage-scroll .score-staff-svg {
+    height: 2.65rem;
+  }
 }
 
 .visually-hidden {
