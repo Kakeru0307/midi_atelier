@@ -528,39 +528,38 @@ a {
 
 .score-system {
   position: relative;
-  display: grid;
-  /* 全段で同じ左枠＝小節線が縦に揃う */
-  grid-template-columns: 3.4rem 1fr;
-  align-items: center;
-  gap: 0.1rem;
-  min-height: calc(var(--staff-gap) * 4 + 2px);
+  display: block;
   width: 100%;
 }
 
+/* ト音記号は五線の上に重ねる（左カラムを取らない＝中央の小節線が紙の中央） */
 .score-clef-wrap {
+  position: absolute;
+  left: 0.15rem;
+  top: 50%;
+  transform: translateY(-52%);
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.12rem;
   z-index: 1;
-  min-height: 1px;
+  pointer-events: none;
 }
 
 .score-clef {
   color: var(--ink);
-  font-size: 2.2rem;
+  font-size: 2.35rem;
   line-height: 0.85;
   font-family: "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif;
-  transform: translateY(0.08rem);
 }
 
 .score-time {
   display: grid;
   font-family: var(--font-display), "Shippori Mincho", serif;
   font-weight: 700;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   line-height: 1;
   color: var(--ink);
-  gap: 0.1rem;
+  gap: 0.08rem;
 }
 
 .score-time em { font-style: normal; }
@@ -577,6 +576,7 @@ a {
   .stand-stage-scroll .score-staff-svg {
     height: 2.65rem;
   }
+  .score-clef { font-size: 2.8rem; }
 }
 
 .visually-hidden {

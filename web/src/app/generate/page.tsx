@@ -205,61 +205,62 @@ export default function GeneratePage() {
                   key={sys}
                   className={`score-system${sys === 0 ? " score-system-first" : ""}`}
                 >
-                  <div className="score-clef-wrap">
-                    {sys === 0 ? (
-                      <>
-                        <span className="score-clef">𝄞</span>
-                        <span className="score-time">
-                          <em>4</em>
-                          <em>4</em>
-                        </span>
-                      </>
-                    ) : null}
-                  </div>
-                  {/* 五線=5本固定。小節=4つ。線は等間隔 */}
+                  {sys === 0 ? (
+                    <div className="score-clef-wrap">
+                      <span className="score-clef">𝄞</span>
+                      <span className="score-time">
+                        <em>4</em>
+                        <em>4</em>
+                      </span>
+                    </div>
+                  ) : null}
+                  {/* 小節線は 0/25/50/75/100 — 2本目=ちょうど中央 */}
                   <svg
                     className="score-staff-svg"
-                    viewBox="0 0 400 40"
+                    viewBox="0 0 100 40"
                     preserveAspectRatio="none"
-                    shapeRendering="crispEdges"
                   >
                     {[0, 10, 20, 30, 40].map((y) => (
                       <line
                         key={`h${y}`}
-                        x1="0.5"
-                        y1={y === 0 ? 0.5 : y === 40 ? 39.5 : y}
-                        x2="399.5"
-                        y2={y === 0 ? 0.5 : y === 40 ? 39.5 : y}
+                        x1="0"
+                        y1={y === 0 ? 0.4 : y === 40 ? 39.6 : y}
+                        x2="100"
+                        y2={y === 0 ? 0.4 : y === 40 ? 39.6 : y}
                         stroke="currentColor"
-                        strokeWidth="1"
+                        strokeWidth="0.35"
+                        vectorEffect="non-scaling-stroke"
                       />
                     ))}
-                    {[0.5, 100, 200, 300].map((x) => (
+                    {[0, 25, 50, 75].map((x) => (
                       <line
                         key={`v${x}`}
-                        x1={x}
-                        y1="0.5"
-                        x2={x}
-                        y2="39.5"
+                        x1={x === 0 ? 0.15 : x}
+                        y1="0.4"
+                        x2={x === 0 ? 0.15 : x}
+                        y2="39.6"
                         stroke="currentColor"
-                        strokeWidth="1"
+                        strokeWidth="0.35"
+                        vectorEffect="non-scaling-stroke"
                       />
                     ))}
                     <line
-                      x1="396"
-                      y1="0.5"
-                      x2="396"
-                      y2="39.5"
+                      x1="98.6"
+                      y1="0.4"
+                      x2="98.6"
+                      y2="39.6"
                       stroke="currentColor"
-                      strokeWidth="1"
+                      strokeWidth="0.35"
+                      vectorEffect="non-scaling-stroke"
                     />
                     <line
-                      x1="399"
-                      y1="0.5"
-                      x2="399"
-                      y2="39.5"
+                      x1="99.7"
+                      y1="0.4"
+                      x2="99.7"
+                      y2="39.6"
                       stroke="currentColor"
-                      strokeWidth="2.5"
+                      strokeWidth="0.85"
+                      vectorEffect="non-scaling-stroke"
                     />
                   </svg>
                 </div>
