@@ -65,14 +65,24 @@ export function DeskRack({ idPrefix = "desk", className = "desk-rack" }: Props) 
              Z"
         />
 
-        <rect x="310" y="88" width="20" height="216" rx="1" fill={`url(#${face})`} />
-        {[102, 162, 222, 398, 458, 518].map((x) => (
+        {/* 縦桟を内側アーチ下縁まで伸ばす（xごとのアーチ高さに合わせる） */}
+        <rect x="310" y="90" width="20" height="210" rx="1" fill={`url(#${face})`} />
+        {(
+          [
+            [102, 92],
+            [162, 70],
+            [222, 80],
+            [398, 80],
+            [458, 70],
+            [518, 92],
+          ] as const
+        ).map(([x, top]) => (
           <rect
             key={x}
             x={x}
-            y={100}
+            y={top}
             width="15"
-            height="204"
+            height={300 - top}
             rx="1"
             fill={`url(#${face})`}
           />
