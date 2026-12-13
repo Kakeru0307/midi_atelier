@@ -235,11 +235,11 @@ export default function GeneratePage() {
           {/* 譜面を支えるリップ（土台）の上に載せる */}
           <button
             form="generate-form"
-            className="btn btn-pick score-pick-on-lip"
+            className="btn score-pick-on-lip"
             type="submit"
             disabled={busy || !ready}
           >
-            音を集める
+            <span className="btn-pick-label">音を集める</span>
           </button>
 
           </div>
