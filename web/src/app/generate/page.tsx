@@ -157,7 +157,7 @@ export default function GeneratePage() {
           <div className="desk-rack" aria-hidden="true">
             <svg
               className="desk-rack-svg"
-              viewBox="0 0 640 420"
+              viewBox="0 12 640 340"
               preserveAspectRatio="xMidYMid meet"
             >
               <defs>
@@ -170,20 +170,6 @@ export default function GeneratePage() {
                   <stop offset="0%" stopColor="#a86a48" />
                   <stop offset="100%" stopColor="#2c160f" />
                 </linearGradient>
-                <linearGradient id="woodLip" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#9a5a3c" />
-                  <stop offset="40%" stopColor="#5c3020" />
-                  <stop offset="100%" stopColor="#24140e" />
-                </linearGradient>
-                <filter id="softShade" x="-10%" y="-10%" width="120%" height="130%">
-                  <feDropShadow
-                    dx="0"
-                    dy="10"
-                    stdDeviation="8"
-                    floodColor="#1a0c08"
-                    floodOpacity="0.35"
-                  />
-                </filter>
               </defs>
 
               {/* ornate top rail */}
@@ -200,10 +186,9 @@ export default function GeneratePage() {
                    C140 52 88 70 60 118
                    Z"
                 fill="url(#woodFace)"
-                filter="url(#softShade)"
               />
 
-              {/* outer frame（下は譜面の裏。桟は HTML の desk-lip） */}
+              {/* outer frame（下端まで。空きで浮かない） */}
               <path
                 d="M52 118 H588 V348 H52 Z"
                 fill="url(#woodFace)"
