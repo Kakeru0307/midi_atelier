@@ -153,7 +153,7 @@ export default function GeneratePage() {
   return (
     <main className="stand-stage stand-stage-scroll">
       <div className="stand-hall" aria-hidden="true">
-        {[4, 3, 2, 1].map((n) => (
+        {[5, 4, 3, 2, 1].map((n) => (
           <div key={n} className={`stand-echo stand-echo-${n}`}>
             <DeskRack idPrefix={`echo${n}`} />
             <div className="stand-echo-stem">

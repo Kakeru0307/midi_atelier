@@ -283,15 +283,25 @@ a {
 }
 
 .stand-echo-3 {
-  /* さらに右奥へ扇開き */
+  /* 2段目・右 */
   transform: translate(calc(-50% + 34vw), -12%) translateZ(-300px) rotateY(-32deg) scale(0.56);
   z-index: 0;
 }
 
 .stand-echo-4 {
-  /* さらに左奥へ扇開き */
+  /* 2段目・左 */
   transform: translate(calc(-50% - 34vw), -12%) translateZ(-300px) rotateY(32deg) scale(0.56);
   z-index: 0;
+}
+
+.stand-echo-5 {
+  /* 3段目・真ん中（正面） */
+  transform: translate(-50%, -18%) translateZ(-460px) rotateY(0deg) scale(0.4);
+  z-index: 0;
+}
+
+.stand-echo-5 .stand-echo-column {
+  height: clamp(20rem, 48vh, 36rem);
 }
 
 .stand-stage-scroll .music-stand {
