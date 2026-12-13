@@ -529,16 +529,12 @@ a {
 .score-system {
   position: relative;
   display: grid;
-  grid-template-columns: 2.8rem 1fr;
+  /* 全段で同じ左枠＝小節線が縦に揃う */
+  grid-template-columns: 3.4rem 1fr;
   align-items: center;
   gap: 0.1rem;
   min-height: calc(var(--staff-gap) * 4 + 2px);
   width: 100%;
-}
-
-/* 先頭段だけト音記号＋拍子。以降は五線のインデントだけ揃える */
-.score-system-first {
-  grid-template-columns: 3.4rem 1fr;
 }
 
 .score-clef-wrap {
@@ -571,21 +567,25 @@ a {
 
 .score-staff {
   position: relative;
-  display: grid;
-  grid-template-rows: repeat(5, auto);
-  gap: var(--staff-gap);
   width: 100%;
   min-width: 0;
 }
 
-.score-staff span {
+.score-staff-lines {
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  gap: var(--staff-gap);
+  width: 100%;
+}
+
+.score-staff-lines span {
   display: block;
   height: 1.2px;
   background: color-mix(in srgb, var(--ink) 78%, #4a463e);
   width: 100%;
 }
 
-/* 左端の小節線 */
+/* 左端の小節線（五線の高さにぴったり） */
 .score-staff::before {
   content: "";
   position: absolute;
@@ -617,15 +617,14 @@ a {
   pointer-events: none;
 }
 
-/* 4小節分割の内部縦線（1/4・2/4・3/4） */
+/* 4小節の内部縦線 — grid 外の絶対配置で段ごとに揃える */
 .score-measure {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 1.2px;
+  width: 1.25px;
   margin: 0;
   padding: 0;
-  font-style: normal;
   background: color-mix(in srgb, var(--ink) 78%, #4a463e);
   pointer-events: none;
 }
@@ -800,7 +799,6 @@ a {
     font-size: clamp(1.2rem, 1.7vw, 1.5rem);
     min-height: 3rem;
   }
-  .score-system { grid-template-columns: 3.4rem 1fr; }
   .score-clef { font-size: 2.8rem; }
   .stand-column { height: clamp(7rem, 12vh, 10rem); width: 1.5rem; }
   .stand-stage-scroll .stand-column {
@@ -836,7 +834,7 @@ a {
     min-height: 2.6rem;
   }
   .score-clef { font-size: 1.85rem; }
-  .score-system { grid-template-columns: 2.4rem 1fr; }
+  .score-system { grid-template-columns: 2.8rem 1fr; }
   .stand-tripod { height: 3rem; }
 }
 

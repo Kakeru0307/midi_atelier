@@ -217,14 +217,16 @@ export default function GeneratePage() {
                     ) : null}
                   </div>
                   <div className="score-staff">
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <span />
-                    <i className="score-measure m1" />
-                    <i className="score-measure m2" />
-                    <i className="score-measure m3" />
+                    <div className="score-staff-lines">
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <span className="score-measure m1" />
+                    <span className="score-measure m2" />
+                    <span className="score-measure m3" />
                   </div>
                 </div>
               ))}
