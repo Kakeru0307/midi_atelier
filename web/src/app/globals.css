@@ -152,6 +152,55 @@ a {
   gap: 0;
 }
 
+@keyframes stand-assemble {
+  from {
+    opacity: 0;
+    transform: translateY(0.85rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 楽譜を譜面台へ載せる（着地後は transform なし＝文字がぼけない） */
+@keyframes score-place {
+  0% {
+    opacity: 0;
+    transform: translateY(-3.25rem);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
+      0 28px 40px color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(0.2rem);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
+      0 10px 18px color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
+      0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+}
+
+@keyframes stand-lip-catch {
+  0%,
+  55% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(0.12rem);
+  }
+  100% {
+    transform: none;
+  }
+}
+
 .stand-plate {
   width: 100%;
   padding: 1.1rem 1.15rem 0;
@@ -161,6 +210,7 @@ a {
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, white 18%, transparent),
     0 16px 32px color-mix(in srgb, var(--ink) 18%, transparent);
+  animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .score-sheet {
@@ -183,6 +233,8 @@ a {
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: geometricPrecision;
+  animation: score-place 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) 0.28s both;
+  transform-origin: 50% 100%;
 }
 
 .score-meta {
@@ -375,6 +427,7 @@ a {
   background: linear-gradient(180deg, #6a5a4e 0%, var(--wood) 45%, var(--wood-edge) 100%);
   border: 1px solid var(--wood-edge);
   box-shadow: 0 3px 0 #1c1713;
+  animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
 }
 
 .stand-lip {
@@ -385,6 +438,7 @@ a {
   height: 0.4rem;
   background: linear-gradient(180deg, #4a3f37, var(--wood-edge));
   border: 1px solid var(--wood-edge);
+  animation: stand-lip-catch 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) 0.28s both;
 }
 
 .stand-joint {
@@ -394,6 +448,7 @@ a {
   background: linear-gradient(180deg, #6e5f53, var(--wood-edge));
   border-radius: 1px;
   border: 1px solid var(--wood-edge);
+  animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .stand-pole {
@@ -401,6 +456,7 @@ a {
   height: clamp(4.75rem, 9vw, 7.75rem);
   background: linear-gradient(90deg, var(--wood-edge), var(--wood-mid) 40%, var(--wood) 70%, var(--wood-edge));
   border-radius: 1px;
+  animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
 .stand-base {
@@ -408,6 +464,7 @@ a {
   width: min(16rem, 70%);
   height: 0.55rem;
   margin-top: 0.1rem;
+  animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 .stand-foot {
@@ -561,6 +618,18 @@ a {
     width: calc(100% + 0.9rem);
     margin-left: -0.45rem;
     margin-right: -0.45rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stand-plate,
+  .score-sheet,
+  .stand-ledge,
+  .stand-lip,
+  .stand-joint,
+  .stand-pole,
+  .stand-base {
+    animation: none;
   }
 }
 
