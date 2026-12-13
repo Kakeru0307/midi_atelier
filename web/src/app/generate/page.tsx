@@ -224,9 +224,6 @@ export default function GeneratePage() {
                       <span />
                       <span />
                     </div>
-                    <span className="score-measure m1" />
-                    <span className="score-measure m2" />
-                    <span className="score-measure m3" />
                   </div>
                 </div>
               ))}
@@ -241,7 +238,7 @@ export default function GeneratePage() {
             type="submit"
             disabled={busy || !ready}
           >
-            <span className="btn-pick-label">音を集める</span>
+            <span className="btn-pick-label">弾き始める</span>
           </button>
 
           </div>

@@ -566,9 +566,38 @@ a {
 .score-time em { font-style: normal; }
 
 .score-staff {
+  --bar: color-mix(in srgb, var(--ink) 82%, #4a463e);
   position: relative;
   width: 100%;
   min-width: 0;
+  /* 左端・1/4・2/4・3/4・右端複縦線を一括（全段で同じ） */
+  background-image:
+    linear-gradient(var(--bar), var(--bar)),
+    linear-gradient(var(--bar), var(--bar)),
+    linear-gradient(var(--bar), var(--bar)),
+    linear-gradient(var(--bar), var(--bar)),
+    linear-gradient(
+      90deg,
+      var(--bar) 0,
+      var(--bar) 28%,
+      transparent 28%,
+      transparent 46%,
+      var(--bar) 46%,
+      var(--bar) 100%
+    );
+  background-size:
+    1.25px 100%,
+    1.25px 100%,
+    1.25px 100%,
+    1.25px 100%,
+    5px 100%;
+  background-position:
+    left 0 top 0,
+    25% 0,
+    50% 0,
+    75% 0,
+    right 0 top 0;
+  background-repeat: no-repeat;
 }
 
 .score-staff-lines {
@@ -584,54 +613,6 @@ a {
   background: color-mix(in srgb, var(--ink) 78%, #4a463e);
   width: 100%;
 }
-
-/* 左端の小節線（五線の高さにぴったり） */
-.score-staff::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 1.35px;
-  background: color-mix(in srgb, var(--ink) 82%, #4a463e);
-  pointer-events: none;
-}
-
-/* 右端で閉じる複縦線 */
-.score-staff::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 5px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ink) 88%, #4a463e) 0,
-    color-mix(in srgb, var(--ink) 88%, #4a463e) 26%,
-    transparent 26%,
-    transparent 48%,
-    color-mix(in srgb, var(--ink) 88%, #4a463e) 48%,
-    color-mix(in srgb, var(--ink) 88%, #4a463e) 100%
-  );
-  pointer-events: none;
-}
-
-/* 4小節の内部縦線 — grid 外の絶対配置で段ごとに揃える */
-.score-measure {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1.25px;
-  margin: 0;
-  padding: 0;
-  background: color-mix(in srgb, var(--ink) 78%, #4a463e);
-  pointer-events: none;
-}
-
-.score-measure.m1 { left: 25%; }
-.score-measure.m2 { left: 50%; }
-.score-measure.m3 { left: 75%; }
 
 .visually-hidden {
   position: absolute;
@@ -1069,19 +1050,19 @@ a {
 .btn.score-pick-on-lip {
   position: absolute;
   left: 50%;
-  /* リップ上面に乗る実物サイズ感 */
-  top: 79%;
+  /* リップ上面 (~75%) にもう少し上で腹を乗せる */
+  top: 72.5%;
   z-index: 6;
-  width: 3.1rem;
-  height: 3.65rem;
+  width: 3.15rem;
+  height: 3.7rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, -6%) rotate(80deg);
+  transform: translate(-50%, 0) rotate(80deg);
   border-radius: 0;
-  background: #7ec8e0;
-  color: #143748;
+  background: #7ec8e0 !important;
+  color: #143748 !important;
   box-shadow: none;
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='black' d='M50 3C74 3 92 14 94 34C95 48 86 70 72 92C62 106 54 114 50 117C46 114 38 106 28 92C14 70 5 48 6 34C8 14 26 3 50 3Z'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='black' d='M50 3C74 3 92 14 94 34C95 48 86 70 72 92C62 106 54 114 50 117C46 114 38 106 28 92C14 70 5 48 6 34C8 14 26 3 50 3Z'/%3E%3C/svg%3E");
@@ -1094,20 +1075,25 @@ a {
     drop-shadow(0 1px 1px color-mix(in srgb, #1a0c08 18%, transparent));
 }
 
+.btn.score-pick-on-lip:disabled {
+  opacity: 0.75;
+}
+
 .btn.score-pick-on-lip .btn-pick-label {
   display: block;
-  max-width: 2.4rem;
-  font-size: 0.48rem;
+  white-space: nowrap;
+  max-width: none;
+  font-size: 0.42rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.15;
+  letter-spacing: 0.02em;
+  line-height: 1;
   text-align: center;
   color: #143748;
   transform: rotate(-80deg);
 }
 
 .btn.score-pick-on-lip:not(:disabled):hover {
-  background: #8fd2e8;
+  background: #8fd2e8 !important;
   filter:
     brightness(1.03)
     drop-shadow(0 3px 1px color-mix(in srgb, #1a0c08 32%, transparent))
