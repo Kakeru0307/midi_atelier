@@ -175,7 +175,11 @@ export default function GeneratePage() {
           <div className="desk-rig">
           <DeskRack idPrefix="front" />
 
-          <form className="score-sheet" onSubmit={onSubmit}>
+          <form
+            id="generate-form"
+            className="score-sheet"
+            onSubmit={onSubmit}
+          >
             <header className="score-meta">
               <p className="score-composer">midi atelier</p>
               <p className="score-tempo">♩ = —</p>
@@ -196,7 +200,7 @@ export default function GeneratePage() {
             />
 
             <div className="score-staves" aria-hidden="true">
-              {[0, 1, 2].map((sys) => (
+              {[0, 1, 2, 3, 4].map((sys) => (
                 <div
                   key={sys}
                   className={`score-system${sys === 0 ? " score-system-first" : ""}`}
@@ -225,18 +229,18 @@ export default function GeneratePage() {
                 </div>
               ))}
             </div>
-
-            <div className="score-actions">
-              <button
-                className="btn btn-pick"
-                type="submit"
-                disabled={busy || !ready}
-              >
-                音を集める
-              </button>
-            </div>
             {error ? <p className="err">{error}</p> : null}
           </form>
+
+          {/* 譜面を支えるリップ（土台）の上に載せる */}
+          <button
+            form="generate-form"
+            className="btn btn-pick score-pick-on-lip"
+            type="submit"
+            disabled={busy || !ready}
+          >
+            音を集める
+          </button>
 
           </div>
         </div>

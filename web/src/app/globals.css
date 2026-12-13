@@ -334,10 +334,11 @@ a {
   left: 10%;
   right: 10%;
   top: -6%;
-  bottom: 24%;
-  --staff-gap: 9px;
-  --system-gap: 1.55rem;
-  padding: 1.2rem 1.25rem 1.05rem 1.5rem;
+  /* 下辺はリップ上面。ピックはリップ上に別置き */
+  bottom: 26%;
+  --staff-gap: 7px;
+  --system-gap: 0.95rem;
+  padding: 1rem 1.25rem 0.7rem 1.5rem;
   font-size: 1.05em;
   overflow: visible;
 }
@@ -636,26 +637,22 @@ a {
   border: 0;
 }
 
-.score-actions {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 0.15rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  flex-wrap: wrap;
-}
-
 /*
   ギターピック: 上＝楕円の上半分、下＝丸みのある三角形。
-  つなぎ目も少し丸めて標準ピックに近づける。
+  譜面台リップ（支える土台）の上に載せる。
 */
-.score-actions .btn-pick {
-  width: 7.1rem;
-  height: 8.4rem;
-  padding: 1.7rem 1rem 2.35rem;
+.score-pick-on-lip {
+  position: absolute;
+  left: 50%;
+  /* DeskRack リップ上面 ~ y=300/400 */
+  top: 74%;
+  z-index: 6;
+  width: 6.4rem;
+  height: 7.5rem;
+  padding: 1.45rem 0.85rem 2rem;
+  transform: translate(-50%, -18%);
   border-radius: 0;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -667,13 +664,13 @@ a {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  filter: drop-shadow(0 3px 4px color-mix(in srgb, #1a0c08 22%, transparent));
+  filter: drop-shadow(0 4px 5px color-mix(in srgb, #1a0c08 28%, transparent));
 }
 
-.score-actions .btn-pick:not(:disabled):hover {
+.score-pick-on-lip:not(:disabled):hover {
   filter:
     brightness(1.06)
-    drop-shadow(0 3px 4px color-mix(in srgb, #1a0c08 22%, transparent));
+    drop-shadow(0 4px 5px color-mix(in srgb, #1a0c08 28%, transparent));
 }
 
 /* 旋盤柱 + つまみ */
@@ -821,10 +818,10 @@ a {
     left: 10%;
     right: 10%;
     top: -6%;
-    bottom: 24%;
-    --staff-gap: 11px;
-    --system-gap: 1.85rem;
-    padding: 1.4rem 1.4rem 1.2rem 1.75rem;
+    bottom: 26%;
+    --staff-gap: 8px;
+    --system-gap: 1.05rem;
+    padding: 1.15rem 1.4rem 0.75rem 1.75rem;
   }
   .score-prompt {
     font-size: clamp(1.2rem, 1.7vw, 1.5rem);
