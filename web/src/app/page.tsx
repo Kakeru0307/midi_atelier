@@ -1,41 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import {
-  BassIcon,
-  DrumsIcon,
-  GuitarIcon,
-  LeadIcon,
-} from "@/components/PartIcons";
-
-const PARTS = [
-  {
-    id: "guitar",
-    name: "ギター",
-    role: "バッキング",
-    mark: "Gt",
-    Icon: GuitarIcon,
-  },
-  {
-    id: "drums",
-    name: "ドラム",
-    role: "リズム",
-    mark: "Dr",
-    Icon: DrumsIcon,
-  },
-  {
-    id: "bass",
-    name: "ベース",
-    role: "低音",
-    mark: "Ba",
-    Icon: BassIcon,
-  },
-  {
-    id: "lead",
-    name: "リード",
-    role: "旋律",
-    mark: "Ld",
-    Icon: LeadIcon,
-  },
-] as const;
 
 const GENRES = [
   "ロック",
@@ -75,39 +39,46 @@ export default function HomePage() {
 
       <section id="parts" className="parts" aria-label="編成">
         <p className="section-kicker">編成</p>
-        <h2 className="section-title">ギターとドラムから、バンドへ</h2>
+        <h2 className="section-title">ギター・ベース・ドラム・リード</h2>
 
-        <div className="parts-feature" aria-label="メイン楽器">
-          <article className="part-feature">
-            <GuitarIcon className="part-icon part-icon-lg" />
-            <div>
-              <p className="part-mark">Gt</p>
-              <h3 className="part-name">ギター</h3>
-              <p className="part-role">バッキングの骨格</p>
-            </div>
-          </article>
-          <article className="part-feature">
-            <DrumsIcon className="part-icon part-icon-lg" />
-            <div>
-              <p className="part-mark">Dr</p>
-              <h3 className="part-name">ドラム</h3>
-              <p className="part-role">リズムの土台</p>
-            </div>
-          </article>
+        <div className="band-stage">
+          <figure className="band-item band-drums">
+            <Image
+              src="/parts/drums.png"
+              alt="ドラム"
+              width={900}
+              height={700}
+              className="band-img"
+              priority
+            />
+            <figcaption>ドラム</figcaption>
+          </figure>
+
+          <figure className="band-item band-guitar">
+            <Image
+              src="/parts/guitar.png"
+              alt="ギター"
+              width={900}
+              height={500}
+              className="band-img"
+              priority
+            />
+            <figcaption>ギター</figcaption>
+          </figure>
+
+          <figure className="band-item band-bass">
+            <Image
+              src="/parts/bass.png"
+              alt="ベース"
+              width={400}
+              height={900}
+              className="band-img"
+            />
+            <figcaption>ベース</figcaption>
+          </figure>
+
+          <p className="band-lead-tag">リード</p>
         </div>
-
-        <ul className="parts-grid">
-          {PARTS.map((p) => (
-            <li key={p.id} className="part-card">
-              <p.Icon className="part-icon" />
-              <span className="part-mark" aria-hidden="true">
-                {p.mark}
-              </span>
-              <span className="part-name">{p.name}</span>
-              <span className="part-role">{p.role}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       <section id="benefits" className="benefits benefits-dense" aria-label="できること">
