@@ -17,7 +17,7 @@ const body = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   title: "midi atelier",
-  description: "文から MIDI を取る工房",
+  description: "文から音を集める工房",
 };
 
 export default function RootLayout({

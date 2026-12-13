@@ -157,7 +157,7 @@ export default function GeneratePage() {
           <form className="score-sheet" onSubmit={onSubmit}>
             <header className="score-head">
               <p className="score-composer">midi atelier</p>
-              <h1 className="score-title">MIDI を取る</h1>
+              <h1 className="score-title">音を集める</h1>
               <p className="score-tempo">♩ = —</p>
             </header>
 
@@ -203,7 +203,7 @@ export default function GeneratePage() {
 
             <div className="score-actions">
               <button className="btn" type="submit" disabled={busy || !ready}>
-                MIDI を取る
+                音を集める
               </button>
             </div>
             {error ? <p className="err">{error}</p> : null}

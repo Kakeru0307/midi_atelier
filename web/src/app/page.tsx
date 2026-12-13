@@ -13,7 +13,7 @@ const BENEFITS = [
   {
     id: "from-text",
     kicker: "01",
-    title: "文を書く。MIDI が返る。",
+    title: "文を書く。音を集める。",
   },
   {
     id: "genres",
@@ -43,10 +43,10 @@ export default function HomePage() {
     <main className="landing">
       <section className="hero" aria-label="導入">
         <p className="brand hero-brand">midi atelier</p>
-        <h1>文を書く。MIDI を取る。</h1>
+        <h1>文を書く。音を集める。</h1>
         <div className="hero-actions">
           <Link href="/generate" className="btn">
-            MIDI を取る
+            音を集める
           </Link>
           <a href="#benefits" className="btn-ghost">
             下へ
@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="landing-cta" aria-label="はじめる">
         <h2>文を書く。</h2>
         <Link href="/generate" className="btn">
-          MIDI を取る
+          音を集める
         </Link>
       </section>
     </main>
