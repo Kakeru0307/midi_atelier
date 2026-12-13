@@ -155,7 +155,7 @@ export default function GeneratePage() {
       <h1 className="page-title">生成</h1>
       <form className="panel" onSubmit={onSubmit}>
         <label htmlFor="prompt" className="note">
-          雰囲気の文
+          文
         </label>
         <textarea
           id="prompt"
@@ -164,10 +164,11 @@ export default function GeneratePage() {
           onChange={(e) => setText(e.target.value)}
           required
           minLength={2}
+          placeholder="夕暮れの港で鳴る、少し速いロック"
         />
         <div className="actions">
           <button className="btn" type="submit" disabled={busy || !ready}>
-            MIDI を生成
+            MIDI を取る
           </button>
         </div>
         {error ? <p className="err">{error}</p> : null}

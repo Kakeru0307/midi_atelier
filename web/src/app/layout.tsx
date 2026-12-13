@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Noto_Sans_JP, Syne } from "next/font/google";
+import { Noto_Sans_JP, Shippori_Mincho } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-const display = Syne({
+const display = Shippori_Mincho({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["600", "700", "800"],
+  weight: ["500", "600", "700"],
 });
 
 const body = Noto_Sans_JP({
@@ -17,7 +17,7 @@ const body = Noto_Sans_JP({
 
 export const metadata: Metadata = {
   title: "midi atelier",
-  description: "文から form MIDI を生成する工房",
+  description: "文から MIDI を取る工房",
 };
 
 export default function RootLayout({
