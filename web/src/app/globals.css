@@ -1081,19 +1081,6 @@ a {
   opacity: 0.8;
 }
 
-.btn.score-pick-on-lip .btn-pick-label {
-  display: block;
-  white-space: nowrap;
-  max-width: none;
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  text-align: center;
-  color: #143748;
-  transform: rotate(-80deg);
-}
-
 .btn.score-pick-on-lip:not(:disabled):hover {
   background:
     radial-gradient(ellipse 70% 55% at 42% 32%, #d5f0f7 0%, #9ad7e6 45%, #78c2d8 100%) !important;

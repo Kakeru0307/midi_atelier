@@ -237,9 +237,8 @@ export default function GeneratePage() {
             className="btn score-pick-on-lip"
             type="submit"
             disabled={busy || !ready}
-          >
-            <span className="btn-pick-label">弾き始める</span>
-          </button>
+            aria-label="弾き始める"
+          />
 
           </div>
         </div>
