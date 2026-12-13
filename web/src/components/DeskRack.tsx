@@ -66,7 +66,7 @@ export function DeskRack({ idPrefix = "desk", className = "desk-rack" }: Props) 
              Z"
         />
 
-        <rect x="310" y="50" width="20" height="250" rx="1" fill={`url(#${face})`} />
+        <rect x="304" y="50" width="32" height="250" rx="1" fill={`url(#${face})`} />
         {[102, 162, 222, 398, 458, 518].map((x) => (
           <rect
             key={x}
