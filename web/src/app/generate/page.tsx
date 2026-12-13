@@ -150,7 +150,7 @@ export default function GeneratePage() {
   }
 
   return (
-    <main className="stand-stage">
+    <main className="stand-stage stand-stage-scroll">
       <div className="music-stand" aria-label="譜面台">
         <div className="desk-scene">
           <div className="desk-rack" aria-hidden="true">
@@ -317,6 +317,10 @@ export default function GeneratePage() {
           </form>
         </div>
 
+        <p className="stand-scroll-hint">
+          <a href="#stand-base">↓ 脚へ</a>
+        </p>
+
         <div className="stand-stem" aria-hidden="true">
           <span className="stand-knob" />
           <span className="stand-column">
@@ -324,10 +328,12 @@ export default function GeneratePage() {
             <i />
             <i />
             <i />
+            <i />
+            <i />
           </span>
         </div>
 
-        <div className="stand-tripod" aria-hidden="true">
+        <div id="stand-base" className="stand-tripod" aria-hidden="true">
           <span className="tripod-leg tripod-a" />
           <span className="tripod-leg tripod-b" />
           <span className="tripod-leg tripod-c" />
