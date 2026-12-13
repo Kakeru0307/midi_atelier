@@ -221,7 +221,6 @@ export default function GeneratePage() {
                   </div>
                   <span className="score-bar" />
                   {sys === 0 ? <span className="score-bar score-bar-mid" /> : null}
-                  <span className="score-bar score-bar-end" />
                 </div>
               ))}
             </div>

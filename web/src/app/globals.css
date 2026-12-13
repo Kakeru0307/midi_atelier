@@ -337,10 +337,9 @@ a {
   bottom: 24%;
   --staff-gap: 9px;
   --system-gap: 1.55rem;
-  /* 右は五線を紙端まで届かせるので余白を薄く */
-  padding: 1.2rem 0.55rem 1.05rem 1.5rem;
+  padding: 1.2rem 1.25rem 1.05rem 1.5rem;
   font-size: 1.05em;
-  overflow-x: hidden;
+  overflow: visible;
 }
 
 .stand-stage-scroll .stand-stem {
@@ -443,8 +442,7 @@ a {
   grid-template-columns: 1fr;
   gap: 0.4rem;
   justify-items: stretch;
-  overflow-x: hidden;
-  overflow-y: auto;
+  overflow: visible;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: geometricPrecision;
@@ -513,10 +511,8 @@ a {
   flex-direction: column;
   gap: var(--system-gap);
   margin-top: 0.15rem;
-  /* 紙の右余白まで五線を伸ばす（途切れ防止） */
-  margin-right: -0.85rem;
   padding: 0.15rem 0 0.25rem;
-  width: calc(100% + 0.85rem);
+  width: 100%;
   pointer-events: none;
 }
 
@@ -568,6 +564,7 @@ a {
 .score-time em { font-style: normal; }
 
 .score-staff {
+  position: relative;
   display: grid;
   grid-template-rows: repeat(5, auto);
   gap: var(--staff-gap);
@@ -582,6 +579,26 @@ a {
   width: 100%;
 }
 
+/* 五線の高さちょうどで右端を閉じる（複縦線） */
+.score-staff::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 5px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 88%, #4a463e) 0,
+    color-mix(in srgb, var(--ink) 88%, #4a463e) 26%,
+    transparent 26%,
+    transparent 48%,
+    color-mix(in srgb, var(--ink) 88%, #4a463e) 48%,
+    color-mix(in srgb, var(--ink) 88%, #4a463e) 100%
+  );
+  pointer-events: none;
+}
+
 .score-bar {
   position: absolute;
   left: 2.95rem;
@@ -592,22 +609,6 @@ a {
 }
 
 .score-bar-mid { left: 58%; width: 1.2px; }
-
-/* 右端で五線を閉じる終縦線（途切れず紙端まで） */
-.score-bar-end {
-  left: auto;
-  right: 0;
-  width: 5px;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--ink) 85%, transparent) 0,
-    color-mix(in srgb, var(--ink) 85%, transparent) 22%,
-    transparent 22%,
-    transparent 40%,
-    color-mix(in srgb, var(--ink) 85%, transparent) 40%,
-    color-mix(in srgb, var(--ink) 85%, transparent) 100%
-  );
-}
 
 .visually-hidden {
   position: absolute;
@@ -806,7 +807,7 @@ a {
     bottom: 24%;
     --staff-gap: 11px;
     --system-gap: 1.85rem;
-    padding: 1.4rem 0.65rem 1.2rem 1.75rem;
+    padding: 1.4rem 1.4rem 1.2rem 1.75rem;
   }
   .score-prompt {
     font-size: clamp(1.2rem, 1.7vw, 1.5rem);
