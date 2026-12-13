@@ -313,8 +313,8 @@ a {
 .score-prompt {
   width: min(100%, 34rem);
   justify-self: center;
-  min-height: 3.6rem;
-  max-height: 7rem;
+  min-height: 2.8rem;
+  max-height: 6rem;
   resize: vertical;
   border: none;
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
@@ -322,12 +322,12 @@ a {
   background: transparent;
   color: var(--ink);
   font-family: var(--font-display), "Shippori Mincho", serif;
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1.45;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
   text-align: center;
-  padding: 0.35rem 0.5rem 0.55rem;
+  padding: 0.25rem 0.45rem 0.4rem;
   caret-color: var(--signal);
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
@@ -592,8 +592,8 @@ a {
     padding: 1.4rem 1.75rem 1.2rem;
   }
   .score-prompt {
-    font-size: clamp(1.55rem, 2.2vw, 2.15rem);
-    min-height: 4rem;
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    min-height: 3rem;
   }
   .score-system { grid-template-columns: 3.4rem 1fr; }
   .score-clef { font-size: 2.8rem; }
@@ -613,7 +613,7 @@ a {
 @media (min-width: 1280px) {
   .music-stand { width: min(60rem, 88vw); }
   .stand-stage-scroll .music-stand { width: min(86rem, 98vw); }
-  .score-prompt { font-size: 2.05rem; }
+  .score-prompt { font-size: 1.45rem; }
 }
 
 @media (max-width: 520px) {
@@ -627,9 +627,9 @@ a {
     transform: none;
   }
   .score-prompt {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     letter-spacing: 0.02em;
-    min-height: 3.2rem;
+    min-height: 2.6rem;
   }
   .score-clef { font-size: 1.85rem; }
   .score-system { grid-template-columns: 2.4rem 1fr; }
