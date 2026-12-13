@@ -239,19 +239,23 @@ a {
 }
 
 /*
-  下からのぞき込む → 視点が上がって譜面が正面（平面）。
-  台をこっちへ起き上がらせる／倒す動きではない。
+  台を奥からこっちへ起き上がらせる。
   終端 transform なし＝文字シャープ。
 */
-@keyframes peek-up-from-below {
+@keyframes desk-sit-up {
   0% {
-    opacity: 0.65;
-    /* 台の下側から見上げる＝のぞき込み */
-    transform: rotateX(-48deg) translateY(3.4rem) scale(0.9);
+    opacity: 0.7;
+    transform: rotateX(54deg) translateY(2.6rem) scale(0.9);
   }
-  55% {
+  42% {
     opacity: 1;
-    transform: rotateX(-16deg) translateY(1rem) scale(0.97);
+    transform: rotateX(28deg) translateY(0.85rem) scale(0.96);
+  }
+  68% {
+    transform: rotateX(10deg) translateY(0.12rem) scale(0.99);
+  }
+  86% {
+    transform: rotateX(-2deg) translateY(-0.06rem);
   }
   100% {
     opacity: 1;
@@ -259,13 +263,28 @@ a {
   }
 }
 
-@keyframes score-settle {
+/* 譜面を斜めに載せて着地→正面平面。多段で細かく */
+@keyframes score-place {
   0% {
+    opacity: 0;
+    transform: translateY(-3.4rem) rotateX(32deg) scale(0.94);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
-      0 22px 34px color-mix(in srgb, #1a0c08 10%, transparent);
+      0 30px 42px color-mix(in srgb, #1a0c08 10%, transparent);
+  }
+  48% {
+    opacity: 1;
+    transform: translateY(0.42rem) rotateX(16deg) scale(1);
+  }
+  66% {
+    transform: translateY(-0.12rem) rotateX(6deg);
+  }
+  82% {
+    transform: translateY(0.06rem) rotateX(2deg);
   }
   100% {
+    opacity: 1;
+    transform: none;
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
       0 8px 16px color-mix(in srgb, #1a0c08 18%, transparent),
@@ -276,17 +295,17 @@ a {
 .desk-scene {
   position: relative;
   width: 100%;
-  perspective: 1600px;
-  perspective-origin: 50% 85%;
+  perspective: 1500px;
+  perspective-origin: 50% 72%;
   animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .desk-rig {
   position: relative;
   width: 100%;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 92%;
   transform-style: preserve-3d;
-  animation: peek-up-from-below 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  animation: desk-sit-up 1.45s cubic-bezier(0.22, 1.05, 0.36, 1) 0.08s both;
 }
 
 .desk-rack {
@@ -331,7 +350,7 @@ a {
   text-rendering: geometricPrecision;
   transform: none;
   transform-origin: 50% 100%;
-  animation: score-settle 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: score-place 1.35s cubic-bezier(0.22, 1.08, 0.36, 1) 0.22s both;
 }
 
 .score-meta {
