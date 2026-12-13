@@ -55,6 +55,18 @@ body {
   );
   background-attachment: fixed;
   font-family: var(--font-body), "Noto Sans JP", sans-serif;
+  /* サブピクセルで読ませる（Tailwind antialiased は掛けない） */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+.brand,
+.hero h1,
+.benefit h2,
+.landing-cta h2,
+.page-title {
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -143,9 +155,7 @@ a {
 .stand-desk {
   width: 100%;
   position: relative;
-  transform: perspective(1100px) rotateX(7deg);
-  transform-origin: 50% 100%;
-  filter: drop-shadow(0 22px 36px color-mix(in srgb, var(--ink) 18%, transparent));
+  /* 紙の文字をぼかさないよう transform は掛けない */
 }
 
 .score-sheet {
@@ -167,12 +177,17 @@ a {
   border: 1px solid color-mix(in srgb, var(--line) 70%, #b7a78f 30%);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, white 55%, transparent),
-    0 1px 0 color-mix(in srgb, var(--ink) 5%, transparent);
+    0 14px 28px color-mix(in srgb, var(--ink) 12%, transparent),
+    0 2px 0 color-mix(in srgb, var(--ink) 6%, transparent);
   display: grid;
   grid-template-rows: auto 1fr auto auto;
   gap: 0;
   align-content: start;
   overflow: hidden;
+  /* Windows などで antialiased がぼやけるのを避ける */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  text-rendering: geometricPrecision;
 }
 
 .score-head {
@@ -198,9 +213,9 @@ a {
 .score-title {
   margin: 0;
   font-family: var(--font-display), "Shippori Mincho", serif;
-  font-weight: 600;
+  font-weight: 700;
   font-size: clamp(1.45rem, 3.2vw, 2.1rem);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   line-height: 1.2;
   text-align: center;
   justify-self: center;
@@ -340,9 +355,12 @@ a {
   color: var(--ink);
   font-family: var(--font-display), "Shippori Mincho", serif;
   font-size: 1.15rem;
+  font-weight: 500;
   line-height: 1.95;
   padding: 0.65rem 1.1rem 0.6rem 3.9rem;
   caret-color: var(--signal);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
 }
 
 .score-prompt::placeholder {
@@ -398,17 +416,16 @@ a {
     width: min(56rem, 92vw);
   }
 
-  .stand-desk {
-    transform: perspective(1400px) rotateX(6deg);
-    filter: drop-shadow(0 28px 48px color-mix(in srgb, var(--ink) 20%, transparent));
-  }
-
   .score-sheet {
     --staff-gap: 10px;
     --system-gap: 2.35rem;
     width: min(50rem, 90%);
     min-height: 36rem;
     padding: 2rem 2.25rem 1.75rem 2rem;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, white 55%, transparent),
+      0 22px 40px color-mix(in srgb, var(--ink) 14%, transparent),
+      0 3px 0 color-mix(in srgb, var(--ink) 7%, transparent);
   }
 
   .score-head {
@@ -496,10 +513,6 @@ a {
 }
 
 @media (max-width: 520px) {
-  .stand-desk {
-    transform: perspective(700px) rotateX(5deg);
-  }
-
   .score-sheet {
     width: 96%;
     padding: 1.1rem 0.85rem 1rem;
@@ -542,12 +555,6 @@ a {
 
   .score-bar {
     left: 3.15rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .stand-desk {
-    transform: none;
   }
 }
 
