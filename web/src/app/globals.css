@@ -1,4 +1,4 @@
-﻿@tailwind base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -255,35 +255,24 @@ a {
   font-variant-numeric: tabular-nums;
 }
 
-.score-title {
-  margin: 0;
-  font-family: var(--font-display), "Shippori Mincho", serif;
-  font-weight: 700;
-  font-size: clamp(1.25rem, 2.6vw, 1.85rem);
-  letter-spacing: 0.14em;
-  line-height: 1.25;
-  text-align: center;
-  width: 100%;
-  white-space: nowrap;
-}
-
 .score-prompt {
-  width: min(100%, 28rem);
+  width: min(100%, 34rem);
   justify-self: center;
-  min-height: 2.8rem;
-  max-height: 5.5rem;
+  min-height: 3.6rem;
+  max-height: 7rem;
   resize: vertical;
   border: none;
-  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 0;
   background: transparent;
   color: var(--ink);
   font-family: var(--font-display), "Shippori Mincho", serif;
-  font-size: clamp(0.95rem, 1.7vw, 1.12rem);
-  font-weight: 500;
-  line-height: 1.65;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
   text-align: center;
-  padding: 0.2rem 0.5rem 0.4rem;
+  padding: 0.35rem 0.5rem 0.55rem;
   caret-color: var(--signal);
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
@@ -537,13 +526,9 @@ a {
     padding: 1.1rem 1.35rem 0.95rem;
     transform: none;
   }
-  .score-title {
-    font-size: clamp(1.55rem, 2.2vw, 2.1rem);
-    letter-spacing: 0.16em;
-  }
   .score-prompt {
-    font-size: 1.18rem;
-    min-height: 3.2rem;
+    font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+    min-height: 4rem;
   }
   .score-system { grid-template-columns: 3.4rem 1fr; }
   .score-clef { font-size: 2.8rem; }
@@ -554,7 +539,7 @@ a {
 
 @media (min-width: 1280px) {
   .music-stand { width: min(56rem, 84vw); }
-  .score-prompt { font-size: 1.22rem; }
+  .score-prompt { font-size: 2.05rem; }
 }
 
 @media (max-width: 520px) {
@@ -567,10 +552,10 @@ a {
     padding: 0.7rem 0.7rem 0.65rem;
     transform: none;
   }
-  .score-title {
-    letter-spacing: 0.08em;
-    white-space: normal;
-    font-size: 1.15rem;
+  .score-prompt {
+    font-size: 1.2rem;
+    letter-spacing: 0.02em;
+    min-height: 3.2rem;
   }
   .score-clef { font-size: 1.85rem; }
   .score-system { grid-template-columns: 2.4rem 1fr; }

@@ -268,8 +268,6 @@ export default function GeneratePage() {
               <p className="score-tempo">♩ = —</p>
             </header>
 
-            <h1 className="score-title">音を集める</h1>
-
             <label htmlFor="prompt" className="visually-hidden">
               感情の文
             </label>
