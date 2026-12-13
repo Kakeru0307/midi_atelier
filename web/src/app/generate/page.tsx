@@ -218,9 +218,10 @@ export default function GeneratePage() {
                     <span />
                     <span />
                     <span />
+                    <i className="score-measure m1" />
+                    <i className="score-measure m2" />
+                    <i className="score-measure m3" />
                   </div>
-                  <span className="score-bar" />
-                  {sys === 0 ? <span className="score-bar score-bar-mid" /> : null}
                 </div>
               ))}
             </div>

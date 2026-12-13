@@ -531,10 +531,6 @@ a {
   grid-template-columns: 3.4rem 1fr;
 }
 
-.score-system-first .score-bar {
-  left: 3.55rem;
-}
-
 .score-clef-wrap {
   display: flex;
   align-items: center;
@@ -579,7 +575,19 @@ a {
   width: 100%;
 }
 
-/* 五線の高さちょうどで右端を閉じる（複縦線） */
+/* 左端の小節線 */
+.score-staff::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1.35px;
+  background: color-mix(in srgb, var(--ink) 82%, #4a463e);
+  pointer-events: none;
+}
+
+/* 右端で閉じる複縦線 */
 .score-staff::after {
   content: "";
   position: absolute;
@@ -599,16 +607,22 @@ a {
   pointer-events: none;
 }
 
-.score-bar {
+/* 4小節分割の内部縦線（1/4・2/4・3/4） */
+.score-measure {
   position: absolute;
-  left: 2.95rem;
   top: 0;
   bottom: 0;
-  width: 1.35px;
-  background: color-mix(in srgb, var(--ink) 78%, transparent);
+  width: 1.2px;
+  margin: 0;
+  padding: 0;
+  font-style: normal;
+  background: color-mix(in srgb, var(--ink) 78%, #4a463e);
+  pointer-events: none;
 }
 
-.score-bar-mid { left: 58%; width: 1.2px; }
+.score-measure.m1 { left: 25%; }
+.score-measure.m2 { left: 50%; }
+.score-measure.m3 { left: 75%; }
 
 .visually-hidden {
   position: absolute;
