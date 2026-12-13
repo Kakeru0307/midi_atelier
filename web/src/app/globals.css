@@ -646,20 +646,23 @@ a {
   flex-wrap: wrap;
 }
 
-/* ギターピック型の送信（下が尖る標準ピック） */
+/*
+  ギターピック: 上＝楕円の上半分、下＝丸みのある三角形。
+  つなぎ目も少し丸めて標準ピックに近づける。
+*/
 .score-actions .btn-pick {
-  width: 7.25rem;
-  height: 8.15rem;
-  padding: 1.55rem 0.95rem 2.15rem;
+  width: 7.1rem;
+  height: 8.4rem;
+  padding: 1.7rem 1rem 2.35rem;
   border-radius: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-align: center;
   box-shadow: none;
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 92'%3E%3Cpath fill='black' d='M40 2C58 2 74 16 74 36C74 54 58 72 40 90C22 72 6 54 6 36C6 16 22 2 40 2Z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 92'%3E%3Cpath fill='black' d='M40 2C58 2 74 16 74 36C74 54 58 72 40 90C22 72 6 54 6 36C6 16 22 2 40 2Z'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='black' d='M50 3C74 3 92 14 94 34C95 48 86 70 72 92C62 106 54 114 50 117C46 114 38 106 28 92C14 70 5 48 6 34C8 14 26 3 50 3Z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 120'%3E%3Cpath fill='black' d='M50 3C74 3 92 14 94 34C95 48 86 70 72 92C62 106 54 114 50 117C46 114 38 106 28 92C14 70 5 48 6 34C8 14 26 3 50 3Z'/%3E%3C/svg%3E");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
