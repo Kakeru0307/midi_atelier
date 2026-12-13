@@ -829,7 +829,6 @@ a {
   }
   .score-system { grid-template-columns: 3.4rem 1fr; }
   .score-clef { font-size: 2.8rem; }
-  .score-bar { left: 3.55rem; }
   .stand-column { height: clamp(7rem, 12vh, 10rem); width: 1.5rem; }
   .stand-stage-scroll .stand-column {
     width: 1.85rem;
@@ -865,7 +864,6 @@ a {
   }
   .score-clef { font-size: 1.85rem; }
   .score-system { grid-template-columns: 2.4rem 1fr; }
-  .score-bar { left: 2.55rem; }
   .stand-tripod { height: 3rem; }
 }
 
