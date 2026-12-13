@@ -151,28 +151,38 @@ export default function GeneratePage() {
   }
 
   return (
-    <main className="shell">
-      <h1 className="page-title">生成</h1>
-      <form className="panel" onSubmit={onSubmit}>
-        <label htmlFor="prompt" className="note">
-          文
-        </label>
-        <textarea
-          id="prompt"
-          className="prompt"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          required
-          minLength={2}
-          placeholder="夕暮れの港で鳴る、少し速いロック"
-        />
-        <div className="actions">
-          <button className="btn" type="submit" disabled={busy || !ready}>
-            MIDI を取る
-          </button>
+    <main className="stand-stage">
+      <div className="music-stand" aria-label="譜面台">
+        <div className="stand-desk">
+          <form className="score-sheet" onSubmit={onSubmit}>
+            <header className="score-head">
+              <p className="score-mark">midi atelier</p>
+              <h1 className="score-title">MIDI を取る</h1>
+            </header>
+            <label htmlFor="prompt" className="score-label">
+              文
+            </label>
+            <textarea
+              id="prompt"
+              className="score-prompt"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              required
+              minLength={2}
+              placeholder="夕暮れの港で鳴る、少し速いロック"
+            />
+            <div className="score-actions">
+              <button className="btn" type="submit" disabled={busy || !ready}>
+                MIDI を取る
+              </button>
+            </div>
+            {error ? <p className="err">{error}</p> : null}
+          </form>
+          <div className="stand-ledge" aria-hidden="true" />
         </div>
-        {error ? <p className="err">{error}</p> : null}
-      </form>
+        <div className="stand-pole" aria-hidden="true" />
+        <div className="stand-base" aria-hidden="true" />
+      </div>
       <JobModal
         open={modalOpen}
         status={statusLabel}
