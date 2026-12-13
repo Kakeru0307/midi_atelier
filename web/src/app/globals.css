@@ -254,17 +254,21 @@ a {
   to { opacity: 1; transform: none; }
 }
 
+/* 斜めに載せてから正面の平面へ。終端は transform なし＝文字シャープ */
 @keyframes score-place {
   0% {
     opacity: 0;
-    transform: translateY(-2.8rem);
+    transform: translateY(-3.2rem) rotateX(28deg) scale(0.96);
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
-      0 24px 36px color-mix(in srgb, #1a0c08 12%, transparent);
+      0 28px 40px color-mix(in srgb, #1a0c08 10%, transparent);
   }
-  74% {
+  55% {
     opacity: 1;
-    transform: translateY(0.18rem);
+    transform: translateY(0.35rem) rotateX(14deg) scale(1);
+  }
+  78% {
+    transform: translateY(-0.08rem) rotateX(4deg);
   }
   100% {
     opacity: 1;
@@ -324,10 +328,10 @@ a {
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: geometricPrecision;
-  /* 台だけ傾け、紙は平面のまま載せる */
   transform: none;
   transform-origin: 50% 100%;
-  animation: score-place 0.95s cubic-bezier(0.22, 1.15, 0.36, 1) 0.22s both;
+  animation: score-place 1.15s cubic-bezier(0.22, 1.05, 0.36, 1) 0.18s both;
+  perspective: 900px;
 }
 
 .score-meta {
