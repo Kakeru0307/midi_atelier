@@ -281,8 +281,11 @@ export default function GeneratePage() {
             {error ? <p className="err">{error}</p> : null}
           </form>
 
-          {/* 譜面の下辺を受ける桟（譜面の前・平行） */}
-          <div className="desk-lip" aria-hidden="true" />
+          {/* 桟：載せる面 + こちらに見える前面 */}
+          <div className="desk-lip" aria-hidden="true">
+            <span className="desk-lip-shelf" />
+            <span className="desk-lip-face" />
+          </div>
           </div>
         </div>
 
