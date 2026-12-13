@@ -155,74 +155,104 @@ export default function GeneratePage() {
         <div className="desk-scene">
           <div className="desk-rig">
           <div className="desk-rack" aria-hidden="true">
+            {/* 参考: public/ref/mahogany-stand.png — 曲線天・すき間のある格子・突き出し桟 */}
             <svg
               className="desk-rack-svg"
-              viewBox="0 12 640 340"
+              viewBox="0 0 640 400"
               preserveAspectRatio="xMidYMid meet"
             >
               <defs>
-                <linearGradient id="woodFace" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#8a4f36" />
+                <linearGradient id="woodFace" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#9a5a3c" />
                   <stop offset="45%" stopColor="#6a3826" />
                   <stop offset="100%" stopColor="#3f2116" />
                 </linearGradient>
-                <linearGradient id="woodEdge" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#a86a48" />
-                  <stop offset="100%" stopColor="#2c160f" />
+                <linearGradient id="woodSide" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#2c160f" />
+                  <stop offset="35%" stopColor="#8a4f36" />
+                  <stop offset="100%" stopColor="#4a2818" />
+                </linearGradient>
+                <linearGradient id="woodLipTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#c48962" />
+                  <stop offset="100%" stopColor="#8a4f36" />
+                </linearGradient>
+                <linearGradient id="woodLipFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#7a4530" />
+                  <stop offset="55%" stopColor="#4a2818" />
+                  <stop offset="100%" stopColor="#24140e" />
                 </linearGradient>
               </defs>
 
-              {/* ornate top rail */}
+              {/* camel-back top rail */}
               <path
-                d="M36 118
-                   C70 42 140 18 210 34
-                   C250 42 280 70 320 70
-                   C360 70 390 42 430 34
-                   C500 18 570 42 604 118
-                   L580 118
-                   C552 70 500 52 440 58
-                   C400 62 370 88 320 88
-                   C270 88 240 62 200 58
-                   C140 52 88 70 60 118
+                d="M48 108
+                   C78 38 148 14 218 32
+                   C258 42 288 68 320 68
+                   C352 68 382 42 422 32
+                   C492 14 562 38 592 108
+                   L568 108
+                   C542 62 492 46 432 54
+                   C392 60 362 84 320 84
+                   C278 84 248 60 208 54
+                   C148 46 98 62 72 108
                    Z"
                 fill="url(#woodFace)"
               />
 
-              {/* outer frame（下端まで。空きで浮かない） */}
+              {/* left / right side rails（すき間の枠だけ。中は抜く） */}
               <path
-                d="M52 118 H588 V348 H52 Z"
-                fill="url(#woodFace)"
-                opacity="0.96"
+                d="M52 108 L72 108 L72 300 L52 300 Z"
+                fill="url(#woodSide)"
               />
               <path
-                d="M68 132 H572 V336 H68 Z"
-                fill="#2a160f"
-                opacity="0.35"
+                d="M568 108 L588 108 L588 300 L568 300 Z"
+                fill="url(#woodSide)"
               />
 
-              {/* vertical slats */}
-              {[92, 142, 192, 242, 292, 342, 392, 442, 492, 542].map((x) => (
+              {/* vertical slats: 中央1 + 左右3（参考どおりすき間あり） */}
+              <rect x="310" y="100" width="20" height="204" rx="2" fill="url(#woodFace)" />
+              {[98, 158, 218, 402, 462, 522].map((x) => (
                 <rect
                   key={x}
                   x={x}
-                  y={132}
-                  width="18"
-                  height="204"
+                  y={112}
+                  width="16"
+                  height="188"
                   rx="2"
                   fill="url(#woodFace)"
-                  stroke="#2a160f"
-                  strokeWidth="1"
                 />
               ))}
 
-              {/* center spine thicker */}
-              <rect
-                x="308"
-                y="120"
-                width="24"
-                height="228"
-                rx="2"
-                fill="url(#woodEdge)"
+              {/* bottom crossbar under slats */}
+              <rect x="52" y="296" width="536" height="14" fill="url(#woodFace)" />
+
+              {/* protruding lip — 載せる面（こちらから見える） */}
+              <path
+                d="M36 308
+                   H604
+                   L618 328
+                   H22
+                   Z"
+                fill="url(#woodLipTop)"
+              />
+              {/* protruding lip — 前面 */}
+              <path
+                d="M22 328
+                   H618
+                   Q624 328 624 336
+                   L616 368
+                   Q610 378 320 378
+                   Q30 378 24 368
+                   L16 336
+                   Q16 328 22 328
+                   Z"
+                fill="url(#woodLipFront)"
+              />
+              <path
+                d="M40 338 H600"
+                stroke="#c48962"
+                strokeWidth="1.5"
+                opacity="0.35"
               />
             </svg>
           </div>
@@ -281,11 +311,6 @@ export default function GeneratePage() {
             {error ? <p className="err">{error}</p> : null}
           </form>
 
-          {/* 桟：載せる面 + こちらに見える前面 */}
-          <div className="desk-lip" aria-hidden="true">
-            <span className="desk-lip-shelf" />
-            <span className="desk-lip-face" />
-          </div>
           </div>
         </div>
 
