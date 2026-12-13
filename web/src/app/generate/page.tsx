@@ -1,0 +1,173 @@
+"use client";
+
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { JobModal } from "@/components/JobModal";
+import { MODAL_API_URL, isAllowedEmail } from "@/lib/config";
+import { createClient } from "@/lib/supabase/client";
+
+export default function GeneratePage() {
+  const router = useRouter();
+  const [text, setText] = useState("夕暮れの港で鳴る、少し速いロック");
+  const [busy, setBusy] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [statusLabel, setStatusLabel] = useState("受け付け中…");
+  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const closeTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const auth = params.get("auth");
+    if (auth === "exchange_failed") {
+      setError(`ログイン完了に失敗: ${params.get("msg") || "unknown"}`);
+    } else if (auth === "missing_code") {
+      setError("ログインの戻りに code がありません（Redirect URL を確認）");
+    }
+
+    const supabase = createClient();
+    supabase.auth.getSession().then(({ data }) => {
+      const email = data.session?.user.email;
+      setReady(isAllowedEmail(email));
+      if (!data.session) {
+        if (!auth) setError("Google で入ってください");
+      } else if (!isAllowedEmail(email)) {
+        setError("このアカウントでは使えません");
+      } else {
+        setError(null);
+      }
+    });
+    return () => {
+      if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    };
+  }, []);
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    const supabase = createClient();
+    const { data } = await supabase.auth.getSession();
+    const session = data.session;
+    if (!session || !isAllowedEmail(session.user.email)) {
+      setError("許可された Google アカウントで入ってください");
+      return;
+    }
+
+    setBusy(true);
+    setModalOpen(true);
+    setStatusLabel("ジョブを開始…");
+
+    try {
+      const res = await fetch(`${MODAL_API_URL}/api/generate`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session.access_token}`,
+        },
+        body: JSON.stringify({ text: text.trim() }),
+      });
+      if (!res.ok) {
+        const body = await res.text();
+        throw new Error(body || `HTTP ${res.status}`);
+      }
+      const { id } = (await res.json()) as { id: string };
+      setStatusLabel("生成中…");
+
+      const channel = supabase
+        .channel(`gen-${id}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "UPDATE",
+            schema: "public",
+            table: "generations",
+            filter: `id=eq.${id}`,
+          },
+          (payload) => {
+            const row = payload.new as { status?: string; error?: string };
+            if (row.status === "ready") {
+              setStatusLabel("履歴へ移しました");
+              scheduleClose();
+              channel.unsubscribe();
+            } else if (row.status === "failed") {
+              setStatusLabel(row.error || "失敗しました");
+              setError(row.error || "生成に失敗しました");
+              scheduleClose();
+              channel.unsubscribe();
+            } else if (row.status === "running") {
+              setStatusLabel("生成中…");
+            }
+          },
+        )
+        .subscribe();
+
+      // Realtime が無い場合のフォールバック
+      const poll = window.setInterval(async () => {
+        const { data: row } = await supabase
+          .from("generations")
+          .select("status,error")
+          .eq("id", id)
+          .maybeSingle();
+        if (!row) return;
+        if (row.status === "ready") {
+          setStatusLabel("履歴へ移しました");
+          window.clearInterval(poll);
+          scheduleClose();
+        } else if (row.status === "failed") {
+          setStatusLabel(row.error || "失敗しました");
+          setError(row.error || "生成に失敗しました");
+          window.clearInterval(poll);
+          scheduleClose();
+        }
+      }, 2500);
+
+      closeTimer.current = window.setTimeout(() => {
+        window.clearInterval(poll);
+      }, 60 * 60 * 1000);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err));
+      setStatusLabel("開始できませんでした");
+      scheduleClose();
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function scheduleClose() {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      setModalOpen(false);
+      router.push("/history");
+    }, 4000);
+  }
+
+  return (
+    <main className="shell">
+      <h1 className="page-title">生成</h1>
+      <form className="panel" onSubmit={onSubmit}>
+        <label htmlFor="prompt" className="note">
+          雰囲気の文
+        </label>
+        <textarea
+          id="prompt"
+          className="prompt"
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          required
+          minLength={2}
+        />
+        <div className="actions">
+          <button className="btn" type="submit" disabled={busy || !ready}>
+            MIDI を生成
+          </button>
+        </div>
+        {error ? <p className="err">{error}</p> : null}
+      </form>
+      <JobModal
+        open={modalOpen}
+        status={statusLabel}
+        onClose={() => setModalOpen(false)}
+      />
+    </main>
+  );
+}
