@@ -26,6 +26,10 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   min-height: 100%;
@@ -39,6 +43,12 @@ body {
     radial-gradient(900px 500px at 100% 0%, #12201f 0%, transparent 50%),
     var(--ink);
   font-family: var(--font-body), "Noto Sans JP", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 a {
@@ -89,14 +99,24 @@ a {
   padding: 2rem 1.5rem 4rem;
 }
 
+.landing {
+  width: 100%;
+}
+
 .hero {
-  min-height: calc(100vh - 5rem);
+  position: relative;
+  min-height: calc(100svh - 4.5rem);
   display: grid;
   align-content: center;
-  gap: 1.75rem;
-  padding: 3rem 1.5rem 4rem;
+  gap: 1.5rem;
+  padding: 3rem 1.5rem 5.5rem;
   width: min(1100px, 100%);
   margin: 0 auto;
+}
+
+.hero-brand {
+  color: var(--signal);
+  margin: 0;
 }
 
 .hero h1 {
@@ -111,15 +131,92 @@ a {
 .hero-lead {
   font-size: 1.05rem;
   color: var(--muted);
-  max-width: 36rem;
+  max-width: 28rem;
   margin: 0;
   line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 1.25rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  animation: cue-bob 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue {
+    animation: none;
+  }
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(0.35rem);
+  }
+}
+
+.benefits {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 0 1.5rem 2rem;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+
+.benefit {
+  display: grid;
+  gap: 0.85rem;
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--line);
+  min-height: min(70svh, 28rem);
+  align-content: center;
+}
+
+.benefit-kicker {
+  margin: 0;
+  font-family: var(--font-display), Syne, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  color: var(--signal);
+}
+
+.benefit h2 {
+  margin: 0;
+  font-family: var(--font-display), Syne, sans-serif;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  max-width: 14ch;
+}
+
+.benefit-body {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 32rem;
 }
 
 .genre-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 
 .genre-chip {
@@ -128,6 +225,22 @@ a {
   font-size: 0.82rem;
   color: var(--paper);
   background: color-mix(in srgb, var(--ink-2) 80%, transparent);
+}
+
+.landing-cta {
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: 5rem 1.5rem 6rem;
+  display: grid;
+  gap: 1.25rem;
+  justify-items: start;
+}
+
+.landing-cta h2 {
+  margin: 0;
+  font-family: var(--font-display), Syne, sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.03em;
 }
 
 .btn {
