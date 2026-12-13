@@ -159,6 +159,12 @@ export default function GeneratePage() {
             <div className="stand-echo-stem">
               <span className="stand-echo-knob" />
               <span className="stand-echo-column" />
+              <div className="stand-echo-tripod">
+                <span className="stand-echo-leg a" />
+                <span className="stand-echo-leg b" />
+                <span className="stand-echo-leg c" />
+                <span className="stand-echo-hub" />
+              </div>
             </div>
           </div>
         ))}

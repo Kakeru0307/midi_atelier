@@ -151,14 +151,16 @@ a {
   display: block;
   min-height: 0;
   padding: 1rem 0.75rem 4rem;
-  overflow: hidden;
+  overflow: visible;
 }
 
-/* 奥に同じ台＋棒（透視は控えめ。色は手前と同じ木色） */
+/* 奥に同じ台＋棒＋三脚（中央直下だと手前に隠れるので左右にずらす） */
 .stand-hall {
   position: absolute;
-  inset: 0 0 auto 0;
-  height: min(72vh, 42rem);
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
   pointer-events: none;
   z-index: 0;
   perspective: 900px;
@@ -169,8 +171,8 @@ a {
 .stand-echo {
   position: absolute;
   left: 50%;
-  top: 6%;
-  width: min(78rem, 92vw);
+  top: 4%;
+  width: min(70rem, 88vw);
   transform-origin: 50% 0%;
   transform-style: preserve-3d;
   display: grid;
@@ -201,32 +203,67 @@ a {
 
 .stand-echo-column {
   width: 1.15rem;
-  height: clamp(10rem, 28vh, 18rem);
+  height: clamp(18rem, 48vh, 34rem);
   border-radius: 999px;
   background: linear-gradient(90deg, #3a1f14 0%, #8a4f36 38%, #6a3826 62%, #2c160f 100%);
 }
 
+.stand-echo-tripod {
+  position: relative;
+  width: 9rem;
+  height: 2.4rem;
+  margin-top: 0.1rem;
+}
+
+.stand-echo-hub {
+  position: absolute;
+  left: 50%;
+  top: 0.1rem;
+  width: 1rem;
+  height: 1rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a86a48, #5c3020 55%, #2c160f);
+  z-index: 2;
+}
+
+.stand-echo-leg {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  width: 46%;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2c160f, #8a4f36 40%, #5c3020 75%, #3a1f14);
+  transform-origin: left center;
+}
+
+.stand-echo-leg.a { transform: rotate(18deg); }
+.stand-echo-leg.b { transform: rotate(162deg); }
+.stand-echo-leg.c { transform: rotate(-90deg); width: 36%; }
+
 .stand-echo-1 {
-  transform: translate(-50%, 4%) translateZ(-120px) scale(0.72);
+  /* やや左へずらして手前の棒の横に出す */
+  transform: translate(calc(-50% - 9vw), 8%) translateZ(-120px) scale(0.72);
   z-index: 1;
 }
 
 .stand-echo-1 .stand-echo-column {
-  height: clamp(14rem, 36vh, 22rem);
+  height: clamp(22rem, 55vh, 38rem);
 }
 
 .stand-echo-2 {
-  transform: translate(-50%, -2%) translateZ(-280px) scale(0.48);
+  transform: translate(calc(-50% + 8vw), 2%) translateZ(-280px) scale(0.48);
   z-index: 0;
 }
 
 .stand-echo-3 {
-  transform: translate(-50%, -6%) translateZ(-460px) scale(0.3);
+  transform: translate(calc(-50% - 5vw), -3%) translateZ(-460px) scale(0.3);
   z-index: 0;
 }
 
 .stand-echo-4 {
-  transform: translate(-50%, -9%) translateZ(-640px) scale(0.16);
+  transform: translate(calc(-50% + 3vw), -7%) translateZ(-640px) scale(0.16);
   z-index: 0;
 }
 
