@@ -147,13 +147,66 @@ a {
 
 /* 譜面を大きく。柱〜脚はスクロールで現れる */
 .stand-stage-scroll {
+  position: relative;
   display: block;
   min-height: 0;
   padding: 1rem 0.75rem 4rem;
+  overflow: hidden;
+}
+
+/* 奥に同じ台を並べて遠近（手前が本体） */
+.stand-hall {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(72vh, 42rem);
+  pointer-events: none;
+  z-index: 0;
+  perspective: 900px;
+  perspective-origin: 50% 18%;
   overflow: visible;
 }
 
+.stand-echo {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  width: min(78rem, 92vw);
+  transform-origin: 50% 0%;
+  transform-style: preserve-3d;
+  filter: saturate(0.85);
+}
+
+.stand-echo .desk-rack {
+  filter: drop-shadow(0 8px 12px color-mix(in srgb, #1a0c08 18%, transparent));
+}
+
+.stand-echo-1 {
+  transform: translate(-50%, 4%) translateZ(-120px) scale(0.72);
+  opacity: 0.55;
+  z-index: 1;
+}
+
+.stand-echo-2 {
+  transform: translate(-50%, -2%) translateZ(-280px) scale(0.48);
+  opacity: 0.38;
+  z-index: 0;
+}
+
+.stand-echo-3 {
+  transform: translate(-50%, -6%) translateZ(-460px) scale(0.3);
+  opacity: 0.24;
+  z-index: 0;
+}
+
+.stand-echo-4 {
+  transform: translate(-50%, -9%) translateZ(-640px) scale(0.16);
+  opacity: 0.14;
+  z-index: 0;
+}
+
 .stand-stage-scroll .music-stand {
+  position: relative;
+  z-index: 2;
   width: min(78rem, 98vw);
   margin: 0 auto;
   gap: 0;
