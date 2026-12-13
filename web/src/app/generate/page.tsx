@@ -153,18 +153,15 @@ export default function GeneratePage() {
   return (
     <main className="stand-stage stand-stage-scroll">
       <div className="stand-hall" aria-hidden="true">
-        <div className="stand-echo stand-echo-4">
-          <DeskRack idPrefix="echo4" />
-        </div>
-        <div className="stand-echo stand-echo-3">
-          <DeskRack idPrefix="echo3" />
-        </div>
-        <div className="stand-echo stand-echo-2">
-          <DeskRack idPrefix="echo2" />
-        </div>
-        <div className="stand-echo stand-echo-1">
-          <DeskRack idPrefix="echo1" />
-        </div>
+        {[4, 3, 2, 1].map((n) => (
+          <div key={n} className={`stand-echo stand-echo-${n}`}>
+            <DeskRack idPrefix={`echo${n}`} />
+            <div className="stand-echo-stem">
+              <span className="stand-echo-knob" />
+              <span className="stand-echo-column" />
+            </div>
+          </div>
+        ))}
       </div>
 
       <div className="music-stand" aria-label="譜面台">

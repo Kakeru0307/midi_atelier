@@ -173,34 +173,63 @@ a {
   width: min(78rem, 92vw);
   transform-origin: 50% 0%;
   transform-style: preserve-3d;
-  filter: saturate(0.85);
+  display: grid;
+  justify-items: center;
 }
 
 .stand-echo .desk-rack {
-  filter: drop-shadow(0 8px 12px color-mix(in srgb, #1a0c08 18%, transparent));
+  width: 100%;
+  filter: none;
+}
+
+/* 奥の棒（色いじりなし・同じ木色で薄く） */
+.stand-echo-stem {
+  display: grid;
+  justify-items: center;
+  margin-top: -1.6rem;
+  width: 100%;
+}
+
+.stand-echo-knob {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: #6a3826;
+  margin-bottom: 0.15rem;
+}
+
+.stand-echo-column {
+  width: 1.15rem;
+  height: clamp(10rem, 28vh, 18rem);
+  border-radius: 999px;
+  background: #6a3826;
 }
 
 .stand-echo-1 {
   transform: translate(-50%, 4%) translateZ(-120px) scale(0.72);
-  opacity: 0.55;
+  opacity: 0.5;
   z-index: 1;
+}
+
+.stand-echo-1 .stand-echo-column {
+  height: clamp(14rem, 36vh, 22rem);
 }
 
 .stand-echo-2 {
   transform: translate(-50%, -2%) translateZ(-280px) scale(0.48);
-  opacity: 0.38;
+  opacity: 0.35;
   z-index: 0;
 }
 
 .stand-echo-3 {
   transform: translate(-50%, -6%) translateZ(-460px) scale(0.3);
-  opacity: 0.24;
+  opacity: 0.22;
   z-index: 0;
 }
 
 .stand-echo-4 {
   transform: translate(-50%, -9%) translateZ(-640px) scale(0.16);
-  opacity: 0.14;
+  opacity: 0.12;
   z-index: 0;
 }
 
