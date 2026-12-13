@@ -193,34 +193,35 @@ a {
 }
 
 .stand-echo-knob {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.55rem;
+  height: 1.55rem;
   border-radius: 50%;
   background:
     radial-gradient(circle at 32% 28%, #c48962, #7a4530 42%, #3a1f14 78%);
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.2rem;
 }
 
 .stand-echo-column {
-  width: 1.15rem;
-  height: clamp(18rem, 48vh, 34rem);
+  width: 1.45rem;
+  height: clamp(22rem, 52vh, 40rem);
   border-radius: 999px;
   background: linear-gradient(90deg, #3a1f14 0%, #8a4f36 38%, #6a3826 62%, #2c160f 100%);
 }
 
+/* 手前三脚に近い大きさ。scale 後も足が読めるように太く広く */
 .stand-echo-tripod {
   position: relative;
-  width: 9rem;
-  height: 2.4rem;
-  margin-top: 0.1rem;
+  width: min(22rem, 58%);
+  height: 5.2rem;
+  margin-top: 0.25rem;
 }
 
 .stand-echo-hub {
   position: absolute;
   left: 50%;
-  top: 0.1rem;
-  width: 1rem;
-  height: 1rem;
+  top: 0.15rem;
+  width: 1.55rem;
+  height: 1.55rem;
   transform: translateX(-50%);
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #a86a48, #5c3020 55%, #2c160f);
@@ -229,41 +230,66 @@ a {
 
 .stand-echo-leg {
   position: absolute;
-  top: 0.35rem;
+  top: 0.55rem;
   left: 50%;
-  width: 46%;
-  height: 0.45rem;
+  width: 48%;
+  height: 0.75rem;
   border-radius: 999px;
   background: linear-gradient(90deg, #2c160f, #8a4f36 40%, #5c3020 75%, #3a1f14);
   transform-origin: left center;
 }
 
-.stand-echo-leg.a { transform: rotate(18deg); }
-.stand-echo-leg.b { transform: rotate(162deg); }
-.stand-echo-leg.c { transform: rotate(-90deg); width: 36%; }
+.stand-echo-leg::after {
+  content: "";
+  position: absolute;
+  right: -0.35rem;
+  top: 50%;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: radial-gradient(circle at 35% 30%, #a86a48, #5c3020 55%, #2c160f);
+}
 
+.stand-echo-leg.a { transform: rotate(22deg); }
+.stand-echo-leg.b { transform: rotate(158deg); }
+.stand-echo-leg.c { transform: rotate(-90deg); width: 40%; }
+
+/*
+  位置関係: 右寄せで手前台の棒と被らない。
+  近いほど大きく・やや下、遠いほど小さく・やや上（床線が奥へ続く感じ）。
+*/
 .stand-echo-1 {
-  /* やや左へずらして手前の棒の横に出す */
-  transform: translate(calc(-50% - 9vw), 8%) translateZ(-120px) scale(0.72);
+  transform: translate(calc(-50% + 14vw), 10%) translateZ(-100px) scale(0.9);
   z-index: 1;
 }
 
 .stand-echo-1 .stand-echo-column {
-  height: clamp(22rem, 55vh, 38rem);
+  height: clamp(26rem, 58vh, 44rem);
+}
+
+.stand-echo-1 .stand-echo-tripod {
+  width: min(24rem, 62%);
+  height: 5.6rem;
 }
 
 .stand-echo-2 {
-  transform: translate(calc(-50% + 8vw), 2%) translateZ(-280px) scale(0.48);
+  transform: translate(calc(-50% + 22vw), 4%) translateZ(-240px) scale(0.68);
   z-index: 0;
 }
 
+.stand-echo-2 .stand-echo-tripod {
+  width: min(22rem, 60%);
+  height: 5.2rem;
+}
+
 .stand-echo-3 {
-  transform: translate(calc(-50% - 5vw), -3%) translateZ(-460px) scale(0.3);
+  transform: translate(calc(-50% + 28vw), -1%) translateZ(-400px) scale(0.5);
   z-index: 0;
 }
 
 .stand-echo-4 {
-  transform: translate(calc(-50% + 3vw), -7%) translateZ(-640px) scale(0.16);
+  transform: translate(calc(-50% + 32vw), -5%) translateZ(-560px) scale(0.36);
   z-index: 0;
 }
 
