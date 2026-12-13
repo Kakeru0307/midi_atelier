@@ -240,24 +240,26 @@ export default function GeneratePage() {
                 fill="url(#woodEdge)"
               />
 
-              {/* bottom shelf / ledge */}
-              <path
-                d="M28 318
-                   H612
-                   C620 318 626 326 624 334
-                   L612 372
-                   C608 384 596 390 320 390
-                   C44 390 32 384 28 372
-                   L16 334
-                   C14 326 20 318 28 318
-                   Z"
+              {/* bottom shelf — 譜面と平行の帯（透視の開きなし） */}
+              <rect
+                x="48"
+                y="316"
+                width="544"
+                height="28"
+                rx="3"
                 fill="url(#woodLip)"
                 filter="url(#softShade)"
               />
               <path
-                d="M40 330 H600"
+                d="M56 324 H584"
                 stroke="#c48962"
-                strokeWidth="2"
+                strokeWidth="1.5"
+                opacity="0.4"
+              />
+              <path
+                d="M56 336 H584"
+                stroke="#24140e"
+                strokeWidth="1.5"
                 opacity="0.35"
               />
             </svg>
