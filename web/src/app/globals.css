@@ -239,18 +239,19 @@ a {
 }
 
 /*
-  視点を下から斜め → 上から見下ろしへ。
-  譜面台の面が画面と平行（平面）になる。こっちに倒す動きではない。
+  下からのぞき込む → 視点が上がって譜面が正面（平面）。
+  台をこっちへ起き上がらせる／倒す動きではない。
   終端 transform なし＝文字シャープ。
 */
-@keyframes look-down-onto-stand {
+@keyframes peek-up-from-below {
   0% {
-    opacity: 0.72;
-    transform: rotateX(58deg) translateY(2.2rem) scale(0.9);
+    opacity: 0.65;
+    /* 台の下側から見上げる＝のぞき込み */
+    transform: rotateX(-48deg) translateY(3.4rem) scale(0.9);
   }
-  62% {
+  55% {
     opacity: 1;
-    transform: rotateX(22deg) translateY(0.4rem) scale(0.98);
+    transform: rotateX(-16deg) translateY(1rem) scale(0.97);
   }
   100% {
     opacity: 1;
@@ -276,16 +277,16 @@ a {
   position: relative;
   width: 100%;
   perspective: 1600px;
-  perspective-origin: 50% 20%;
+  perspective-origin: 50% 85%;
   animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .desk-rig {
   position: relative;
   width: 100%;
-  transform-origin: 50% 78%;
+  transform-origin: 50% 100%;
   transform-style: preserve-3d;
-  animation: look-down-onto-stand 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: peek-up-from-below 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 .desk-rack {
