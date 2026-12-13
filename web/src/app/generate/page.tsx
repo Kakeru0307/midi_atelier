@@ -184,12 +184,12 @@ export default function GeneratePage() {
               </defs>
 
               {/*
-                外枠を一本でつなぐ（天のアーチ ↔ 左右 ↔ 下桟）。
-                アーチ間の谷は浅く（深いすき間にしない）。
+                外枠＋下支えを一本でつなぐ
+                （天アーチ ↔ 左右 ↔ 下桟の載せ面まで連続）。
               */}
               <path
                 fill="url(#woodFace)"
-                d="M52 300
+                d="M52 318
                    L52 112
                    C52 112 70 48 140 36
                    C200 26 250 48 280 58
@@ -197,8 +197,8 @@ export default function GeneratePage() {
                    C330 66 340 64 360 58
                    C390 48 440 26 500 36
                    C570 48 588 112 588 112
-                   L588 300
-                   L568 300
+                   L588 318
+                   L568 318
                    L568 118
                    C568 118 556 78 508 68
                    C460 58 410 78 380 86
@@ -206,51 +206,57 @@ export default function GeneratePage() {
                    C305 94 285 92 260 86
                    C230 78 180 58 132 68
                    C84 78 72 118 72 118
-                   L72 300
+                   L72 318
                    Z"
               />
 
-              {/* vertical slats: 中央 + 左右3。上下の枠に食い込ませてつなぐ */}
-              <rect x="310" y="88" width="20" height="214" rx="1" fill="url(#woodFace)" />
+              {/* 格子：上枠〜下桟まで食い込ませて接続 */}
+              <rect x="310" y="88" width="20" height="230" rx="1" fill="url(#woodFace)" />
               {[102, 162, 222, 398, 458, 518].map((x) => (
                 <rect
                   key={x}
                   x={x}
                   y={100}
                   width="15"
-                  height="198"
+                  height="218"
                   rx="1"
                   fill="url(#woodFace)"
                 />
               ))}
 
-              {/* bottom crossbar（側枠と一体に見える帯） */}
-              <rect x="52" y="292" width="536" height="16" fill="url(#woodFace)" />
-
-              {/* protruding lip — 載せる面（こちらから見える） */}
+              {/* 下桟の載せ面：側枠幅から連続して前へ張り出す */}
               <path
-                d="M36 308
-                   H604
-                   L618 328
-                   H22
-                   Z"
                 fill="url(#woodLipTop)"
-              />
-              {/* protruding lip — 前面 */}
-              <path
-                d="M22 328
-                   H618
-                   Q624 328 624 336
-                   L616 368
-                   Q610 378 320 378
-                   Q30 378 24 368
-                   L16 336
-                   Q16 328 22 328
+                d="M52 308
+                   H588
+                   L612 328
+                   H28
+                   Z
+                   M52 308
+                   L52 318
+                   H588
+                   L588 308
                    Z"
+              />
+              {/* 側枠が桟へ落ちる接続ブロック */}
+              <rect x="52" y="300" width="20" height="28" fill="url(#woodFace)" />
+              <rect x="568" y="300" width="20" height="28" fill="url(#woodFace)" />
+
+              {/* 下桟の前面（側端も枠とつながる幅） */}
+              <path
                 fill="url(#woodLipFront)"
+                d="M28 328
+                   H612
+                   Q620 328 620 338
+                   L610 372
+                   Q604 382 320 382
+                   Q36 382 30 372
+                   L20 338
+                   Q20 328 28 328
+                   Z"
               />
               <path
-                d="M40 338 H600"
+                d="M44 340 H596"
                 stroke="#c48962"
                 strokeWidth="1.5"
                 opacity="0.35"
