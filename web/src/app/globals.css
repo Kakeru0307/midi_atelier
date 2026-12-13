@@ -337,8 +337,10 @@ a {
   bottom: 24%;
   --staff-gap: 9px;
   --system-gap: 1.55rem;
-  padding: 1.2rem 1.5rem 1.05rem;
+  /* 右は五線を紙端まで届かせるので余白を薄く */
+  padding: 1.2rem 0.55rem 1.05rem 1.5rem;
   font-size: 1.05em;
+  overflow-x: hidden;
 }
 
 .stand-stage-scroll .stand-stem {
@@ -441,7 +443,8 @@ a {
   grid-template-columns: 1fr;
   gap: 0.4rem;
   justify-items: stretch;
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: geometricPrecision;
@@ -510,7 +513,10 @@ a {
   flex-direction: column;
   gap: var(--system-gap);
   margin-top: 0.15rem;
+  /* 紙の右余白まで五線を伸ばす（途切れ防止） */
+  margin-right: -0.85rem;
   padding: 0.15rem 0 0.25rem;
+  width: calc(100% + 0.85rem);
   pointer-events: none;
 }
 
@@ -521,6 +527,7 @@ a {
   align-items: center;
   gap: 0.1rem;
   min-height: calc(var(--staff-gap) * 4 + 2px);
+  width: 100%;
 }
 
 /* 先頭段だけト音記号＋拍子。以降は五線のインデントだけ揃える */
@@ -565,6 +572,7 @@ a {
   grid-template-rows: repeat(5, auto);
   gap: var(--staff-gap);
   width: 100%;
+  min-width: 0;
 }
 
 .score-staff span {
@@ -585,18 +593,19 @@ a {
 
 .score-bar-mid { left: 58%; width: 1.2px; }
 
+/* 右端で五線を閉じる終縦線（途切れず紙端まで） */
 .score-bar-end {
   left: auto;
-  right: 0.05rem;
-  width: 4px;
+  right: 0;
+  width: 5px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--ink) 82%, transparent) 0,
-    color-mix(in srgb, var(--ink) 82%, transparent) 28%,
-    transparent 28%,
-    transparent 48%,
-    color-mix(in srgb, var(--ink) 82%, transparent) 48%,
-    color-mix(in srgb, var(--ink) 82%, transparent) 100%
+    color-mix(in srgb, var(--ink) 85%, transparent) 0,
+    color-mix(in srgb, var(--ink) 85%, transparent) 22%,
+    transparent 22%,
+    transparent 40%,
+    color-mix(in srgb, var(--ink) 85%, transparent) 40%,
+    color-mix(in srgb, var(--ink) 85%, transparent) 100%
   );
 }
 
@@ -775,7 +784,7 @@ a {
     bottom: 24%;
     --staff-gap: 11px;
     --system-gap: 1.85rem;
-    padding: 1.4rem 1.75rem 1.2rem;
+    padding: 1.4rem 0.65rem 1.2rem 1.75rem;
   }
   .score-prompt {
     font-size: clamp(1.2rem, 1.7vw, 1.5rem);
