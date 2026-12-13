@@ -1050,16 +1050,16 @@ a {
 .btn.score-pick-on-lip {
   position: absolute;
   left: 50%;
-  /* リップ上面 (~75%) にもう少し上で腹を乗せる */
-  top: 72.5%;
+  /* DeskRack リップ上面 y=300/400=75%。譜面下端(~76%)の木の棚に乗せる */
+  top: 77.5%;
   z-index: 6;
-  width: 3.15rem;
-  height: 3.7rem;
+  width: 4.2rem;
+  height: 4.95rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, 0) rotate(80deg);
+  transform: translate(-50%, -12%) rotate(80deg);
   border-radius: 0;
   background: #7ec8e0 !important;
   color: #143748 !important;
@@ -1071,7 +1071,7 @@ a {
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   filter:
-    drop-shadow(0 3px 1px color-mix(in srgb, #1a0c08 32%, transparent))
+    drop-shadow(0 4px 1px color-mix(in srgb, #1a0c08 34%, transparent))
     drop-shadow(0 1px 1px color-mix(in srgb, #1a0c08 18%, transparent));
 }
 
@@ -1083,7 +1083,7 @@ a {
   display: block;
   white-space: nowrap;
   max-width: none;
-  font-size: 0.42rem;
+  font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1;
