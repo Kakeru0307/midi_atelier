@@ -330,14 +330,14 @@ a {
 }
 
 .stand-stage-scroll .score-sheet {
-  /* 3段のときと同じ上端から、下へ5段を伸ばす */
+  /* 左右対称＝中央の小節線が三脚の棒（台の中心）と同一ライン */
   left: 10%;
   right: 10%;
   top: -6%;
   bottom: 24%;
   --staff-gap: 7px;
   --system-gap: 1.05rem;
-  padding: 1.2rem 1.25rem 0.85rem 1.5rem;
+  padding: 1.2rem 1.4rem 0.85rem;
   font-size: 1.05em;
   overflow: visible;
 }
@@ -739,7 +739,7 @@ a {
     bottom: 24%;
     --staff-gap: 8px;
     --system-gap: 1.15rem;
-    padding: 1.25rem 1.4rem 0.9rem 1.75rem;
+    padding: 1.25rem 1.5rem 0.9rem;
   }
   .score-prompt {
     font-size: clamp(1.2rem, 1.7vw, 1.5rem);
