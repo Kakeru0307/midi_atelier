@@ -227,7 +227,11 @@ export default function GeneratePage() {
             </div>
 
             <div className="score-actions">
-              <button className="btn" type="submit" disabled={busy || !ready}>
+              <button
+                className="btn btn-pick"
+                type="submit"
+                disabled={busy || !ready}
+              >
                 音を集める
               </button>
             </div>
