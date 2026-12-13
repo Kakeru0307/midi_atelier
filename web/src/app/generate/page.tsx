@@ -319,10 +319,6 @@ export default function GeneratePage() {
           </div>
         </div>
 
-        <p className="stand-scroll-hint">
-          <a href="#stand-base">↓ 脚へ</a>
-        </p>
-
         <div className="stand-stem" aria-hidden="true">
           <span className="stand-knob" />
           <span className="stand-column">
