@@ -804,7 +804,7 @@ a {
   border-top: 1px solid var(--line);
 }
 
-/* 実写でバンド編成を一枚に再現（商品カードではない） */
+/* 写真なし。楽器の形を SVG で一枚に再現（商品カードではない） */
 .band-stage {
   position: relative;
   width: 100%;
@@ -836,12 +836,10 @@ a {
   border: 1px solid var(--line);
 }
 
-.band-img {
+.band-svg {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mix-blend-mode: multiply;
+  height: auto;
 }
 
 .band-drums {

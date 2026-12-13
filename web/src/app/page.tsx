@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BassSvg, DrumsSvg, GuitarSvg } from "@/components/BandParts";
 
 const GENRES = [
   "ロック",
@@ -43,37 +43,17 @@ export default function HomePage() {
 
         <div className="band-stage">
           <figure className="band-item band-drums">
-            <Image
-              src="/parts/drums.png"
-              alt="ドラム"
-              width={900}
-              height={700}
-              className="band-img"
-              priority
-            />
+            <DrumsSvg />
             <figcaption>ドラム</figcaption>
           </figure>
 
           <figure className="band-item band-guitar">
-            <Image
-              src="/parts/guitar.png"
-              alt="ギター"
-              width={900}
-              height={500}
-              className="band-img"
-              priority
-            />
+            <GuitarSvg />
             <figcaption>ギター</figcaption>
           </figure>
 
           <figure className="band-item band-bass">
-            <Image
-              src="/parts/bass.png"
-              alt="ベース"
-              width={400}
-              height={900}
-              className="band-img"
-            />
+            <BassSvg />
             <figcaption>ベース</figcaption>
           </figure>
 
