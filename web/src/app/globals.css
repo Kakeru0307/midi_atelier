@@ -160,6 +160,7 @@ a {
 }
 
 .stand-stage-scroll .desk-scene {
+  position: relative;
   width: 100%;
   min-height: calc(100svh - 5.5rem);
   display: grid;
@@ -276,6 +277,7 @@ a {
 }
 
 .desk-scene {
+  position: relative;
   width: 100%;
   perspective: 1400px;
   animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
