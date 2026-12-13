@@ -156,10 +156,38 @@ export default function GeneratePage() {
         <div className="stand-desk">
           <form className="score-sheet" onSubmit={onSubmit}>
             <header className="score-head">
-              <p className="score-mark">midi atelier</p>
+              <p className="score-composer">midi atelier</p>
               <h1 className="score-title">MIDI を取る</h1>
+              <p className="score-tempo">♩ = —</p>
             </header>
-            <label htmlFor="prompt" className="score-label">
+
+            <div className="score-staves" aria-hidden="true">
+              {[0, 1, 2].map((sys) => (
+                <div key={sys} className="score-system">
+                  <div className="score-clef-wrap">
+                    <span className="score-clef">𝄞</span>
+                    {sys === 0 ? (
+                      <span className="score-time">
+                        <em>4</em>
+                        <em>4</em>
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="score-staff">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <span className="score-bar" />
+                  <span className="score-bar score-bar-mid" />
+                  <span className="score-bar score-bar-end" />
+                </div>
+              ))}
+            </div>
+
+            <label htmlFor="prompt" className="visually-hidden">
               文
             </label>
             <textarea
@@ -170,7 +198,9 @@ export default function GeneratePage() {
               required
               minLength={2}
               placeholder="夕暮れの港で鳴る、少し速いロック"
+              rows={6}
             />
+
             <div className="score-actions">
               <button className="btn" type="submit" disabled={busy || !ready}>
                 MIDI を取る
