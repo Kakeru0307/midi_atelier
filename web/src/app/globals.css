@@ -414,6 +414,8 @@ a {
   position: relative;
   width: 100%;
   z-index: 2;
+  container-type: inline-size;
+  container-name: desk;
 }
 
 .desk-rack {
@@ -1018,9 +1020,13 @@ a {
   right: 11%;
   top: 76%;
   z-index: 6;
-  /* 画面幅に合わせて拡大縮小（台のリップに乗る比率） */
-  width: clamp(2.75rem, 4.8vw, 5.25rem);
-  height: clamp(3.35rem, 5.85vw, 6.4rem);
+  /* 台（desk-rig）幅に連動。画面が変われば台と一緒に伸縮 */
+  width: 6.5cqi;
+  height: 7.9cqi;
+  min-width: 2.4rem;
+  min-height: 2.9rem;
+  max-width: 7rem;
+  max-height: 8.5rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
