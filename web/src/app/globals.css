@@ -587,6 +587,12 @@ a {
   margin: 0 auto;
 }
 
+.hero-compact {
+  min-height: 0;
+  padding: 2.75rem 1.5rem 2.25rem;
+  gap: 1.25rem;
+}
+
 .hero-brand {
   margin: 0;
   color: var(--signal);
@@ -651,6 +657,129 @@ a {
   }
 }
 
+.section-kicker {
+  margin: 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  color: var(--signal);
+  font-weight: 500;
+}
+
+.section-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display), "Shippori Mincho", serif;
+  font-weight: 600;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  letter-spacing: 0.02em;
+}
+
+.parts {
+  width: min(920px, 100%);
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.parts-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (min-width: 800px) {
+  .parts-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.part-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper-2) 55%, white);
+  min-height: 8.5rem;
+  align-content: start;
+}
+
+.part-mark {
+  font-family: var(--font-display), "Shippori Mincho", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--signal);
+}
+
+.part-name {
+  font-family: var(--font-display), "Shippori Mincho", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.part-role {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.part-viz {
+  display: block;
+  margin-top: 0.55rem;
+  height: 2.1rem;
+  border-radius: 1px;
+  opacity: 0.9;
+}
+
+.part-viz-guitar {
+  background:
+    linear-gradient(90deg, transparent 0 8%, var(--ink) 8% 10%, transparent 10% 18%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 10px,
+      color-mix(in srgb, var(--ink) 55%, transparent) 10px 11px
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0 42%,
+      color-mix(in srgb, var(--ink) 35%, transparent) 42% 58%,
+      transparent 58%
+    );
+}
+
+.part-viz-bass {
+  background:
+    linear-gradient(90deg, var(--ink) 0 6px, transparent 6px),
+    linear-gradient(
+      180deg,
+      transparent 0 48%,
+      color-mix(in srgb, var(--ink) 50%, transparent) 48% 52%,
+      transparent 52%
+    );
+  background-size: 100% 100%, 100% 100%;
+}
+
+.part-viz-drums {
+  background:
+    radial-gradient(circle at 22% 50%, transparent 0 28%, var(--ink) 29% 34%, transparent 35%),
+    radial-gradient(circle at 55% 50%, transparent 0 34%, var(--ink) 35% 40%, transparent 41%),
+    radial-gradient(circle at 82% 50%, transparent 0 18%, var(--ink) 19% 24%, transparent 25%);
+}
+
+.part-viz-lead {
+  background:
+    linear-gradient(
+      105deg,
+      transparent 0 20%,
+      color-mix(in srgb, var(--signal) 65%, var(--ink)) 20% 28%,
+      transparent 28% 48%,
+      color-mix(in srgb, var(--ink) 55%, transparent) 48% 52%,
+      transparent 52% 72%,
+      color-mix(in srgb, var(--signal) 50%, var(--ink)) 72% 78%,
+      transparent 78%
+    );
+}
+
 .benefits {
   width: min(920px, 100%);
   margin: 0 auto;
@@ -665,6 +794,17 @@ a {
   border-bottom: 1px solid var(--line);
   min-height: min(62svh, 26rem);
   align-content: center;
+}
+
+.benefits-dense .benefit {
+  gap: 0.55rem;
+  padding: 1.6rem 0;
+  min-height: 0;
+  align-content: start;
+}
+
+.benefits-dense .benefit h2 {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
 }
 
 .benefit-kicker {
@@ -712,6 +852,10 @@ a {
   display: grid;
   gap: 1.25rem;
   justify-items: start;
+}
+
+.landing-cta-compact {
+  padding: 2.5rem 1.5rem 3.5rem;
 }
 
 .landing-cta h2 {
