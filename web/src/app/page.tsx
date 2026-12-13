@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+
+const PARTS = ["ギター", "ベース", "ドラム", "リード"] as const;
 
 const GENRES = [
   "ロック",
@@ -40,45 +41,11 @@ export default function HomePage() {
       <section id="parts" className="parts" aria-label="編成">
         <p className="section-kicker">編成</p>
         <h2 className="section-title">ギター・ベース・ドラム・リード</h2>
-
-        <div className="band-stage">
-          <figure className="band-item band-drums">
-            <Image
-              src="/parts/drums.png"
-              alt="ドラム"
-              width={900}
-              height={700}
-              className="band-img"
-              priority
-            />
-            <figcaption>ドラム</figcaption>
-          </figure>
-
-          <figure className="band-item band-guitar">
-            <Image
-              src="/parts/guitar.png"
-              alt="ギター"
-              width={900}
-              height={500}
-              className="band-img"
-              priority
-            />
-            <figcaption>ギター</figcaption>
-          </figure>
-
-          <figure className="band-item band-bass">
-            <Image
-              src="/parts/bass.png"
-              alt="ベース"
-              width={400}
-              height={900}
-              className="band-img"
-            />
-            <figcaption>ベース</figcaption>
-          </figure>
-
-          <p className="band-lead-tag">リード</p>
-        </div>
+        <ul className="parts-list">
+          {PARTS.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
       </section>
 
       <section id="benefits" className="benefits benefits-dense" aria-label="できること">
