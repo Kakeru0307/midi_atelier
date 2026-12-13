@@ -154,7 +154,8 @@ a {
 }
 
 .stand-stage-scroll .music-stand {
-  width: min(72rem, 98vw);
+  /* 台を譜面より広くして、後ろ板が周りに出る */
+  width: min(84rem, 99vw);
   margin: 0 auto;
   gap: 0;
 }
@@ -172,20 +173,20 @@ a {
 }
 
 .stand-stage-scroll .score-sheet {
-  /* 後ろの木の面が左右・上に必ず見える余白 */
-  left: 18%;
-  right: 18%;
-  top: 36%;
+  /* 打鍵しやすい大きさ。余白は台側で出す */
+  left: 11%;
+  right: 11%;
+  top: 28%;
   bottom: 1.55rem;
   --staff-gap: 9px;
   --system-gap: 1.55rem;
-  padding: 1rem 1.2rem 0.9rem;
+  padding: 1.15rem 1.4rem 1rem;
   font-size: 1.05em;
 }
 
 .stand-stage-scroll .desk-lip {
-  left: 10%;
-  right: 10%;
+  left: 7%;
+  right: 7%;
   bottom: 0;
   grid-template-rows: 0.65rem 1.55rem;
 }
@@ -307,10 +308,9 @@ a {
   --staff-gap: 7px;
   --system-gap: 1.35rem;
   position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 36%;
-  /* 棚に載せ、後ろ板の面を周りに残す */
+  left: 12%;
+  right: 12%;
+  top: 28%;
   bottom: 1.5rem;
   z-index: 4;
   margin: 0;
@@ -612,32 +612,32 @@ a {
 @media (min-width: 900px) {
   .stand-stage { padding: 2rem 2rem 3.5rem; }
   .stand-stage-scroll { padding: 1.25rem 1.25rem 4.5rem; }
-  .music-stand { width: min(52rem, 90vw); }
-  .stand-stage-scroll .music-stand { width: min(78rem, 96vw); }
+  .music-stand { width: min(56rem, 92vw); }
+  .stand-stage-scroll .music-stand { width: min(88rem, 99vw); }
   .desk-rack { transform: none; }
   .stand-stage-scroll .desk-rack { transform: none; }
   .score-sheet {
     --staff-gap: 9px;
     --system-gap: 1.6rem;
-    left: 18%;
-    right: 18%;
-    top: 36%;
+    left: 12%;
+    right: 12%;
+    top: 28%;
     bottom: 1.5rem;
-    padding: 1.1rem 1.35rem 0.95rem;
+    padding: 1.15rem 1.4rem 1rem;
     transform: none;
   }
   .stand-stage-scroll .score-sheet {
-    left: 18%;
-    right: 18%;
-    top: 35%;
+    left: 11%;
+    right: 11%;
+    top: 27%;
     bottom: 1.55rem;
     --staff-gap: 11px;
     --system-gap: 1.85rem;
-    padding: 1.25rem 1.5rem 1.1rem;
+    padding: 1.4rem 1.75rem 1.2rem;
   }
   .stand-stage-scroll .desk-lip {
-    left: 10%;
-    right: 10%;
+    left: 7%;
+    right: 7%;
     bottom: 0;
     grid-template-rows: 0.65rem 1.6rem;
   }
@@ -661,24 +661,24 @@ a {
 }
 
 @media (min-width: 1280px) {
-  .music-stand { width: min(56rem, 84vw); }
-  .stand-stage-scroll .music-stand { width: min(84rem, 94vw); }
+  .music-stand { width: min(60rem, 88vw); }
+  .stand-stage-scroll .music-stand { width: min(92rem, 99vw); }
   .score-prompt { font-size: 2.05rem; }
 }
 
 @media (max-width: 520px) {
   .desk-rack { transform: none; }
   .score-sheet {
-    left: 13%;
-    right: 13%;
-    top: 32%;
+    left: 10%;
+    right: 10%;
+    top: 27%;
     bottom: 1.35rem;
-    padding: 0.7rem 0.7rem 0.65rem;
+    padding: 0.75rem 0.85rem 0.7rem;
     transform: none;
   }
   .desk-lip {
-    left: 7%;
-    right: 7%;
+    left: 5%;
+    right: 5%;
     bottom: 0;
     grid-template-rows: 0.45rem 1.35rem;
   }
