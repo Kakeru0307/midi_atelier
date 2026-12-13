@@ -140,65 +140,57 @@ a {
   place-items: center;
   padding: 2rem 1rem 3.5rem;
   background:
+    radial-gradient(ellipse 70% 40% at 50% 92%, color-mix(in srgb, var(--ink) 10%, transparent), transparent 70%),
     radial-gradient(ellipse 80% 50% at 50% 100%, #dfe1d8 0%, transparent 70%),
     var(--floor);
-  background-attachment: local;
 }
 
 .music-stand {
-  width: min(42rem, 100%);
+  width: min(44rem, 100%);
   display: grid;
   justify-items: center;
   gap: 0;
 }
 
-.stand-desk {
+.stand-plate {
   width: 100%;
-  position: relative;
-  /* 紙の文字をぼかさないよう transform は掛けない */
+  padding: 1.1rem 1.15rem 0;
+  background:
+    linear-gradient(180deg, #5a4c42 0%, var(--wood-mid) 35%, var(--wood) 100%);
+  border: 1px solid var(--wood-edge);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, white 18%, transparent),
+    0 16px 32px color-mix(in srgb, var(--ink) 18%, transparent);
 }
 
 .score-sheet {
   --staff-gap: 8px;
-  --system-gap: 1.85rem;
+  --system-gap: 1.75rem;
   position: relative;
   z-index: 2;
-  margin: 0 auto;
-  width: min(38rem, 94%);
-  min-height: 30rem;
-  padding: 1.5rem 1.6rem 1.35rem 1.4rem;
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--ink) 4%, transparent) 0,
-      transparent 12px
-    ),
-    linear-gradient(180deg, #fffcf5 0%, #faf8f0 48%, #f7f4ea 100%);
-  border: 1px solid color-mix(in srgb, var(--line) 70%, #b7a78f 30%);
+  width: 100%;
+  min-height: 28rem;
+  padding: 1.25rem 1.4rem 1.15rem;
+  background: linear-gradient(180deg, #fffcf5 0%, #faf8f0 55%, #f5f1e6 100%);
+  border: 1px solid color-mix(in srgb, var(--line) 65%, #b7a78f 35%);
   box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, white 55%, transparent),
-    0 14px 28px color-mix(in srgb, var(--ink) 12%, transparent),
-    0 2px 0 color-mix(in srgb, var(--ink) 6%, transparent);
+    inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
+    0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  gap: 0;
-  align-content: start;
-  overflow: hidden;
-  /* Windows などで antialiased がぼやけるのを避ける */
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+  justify-items: stretch;
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   text-rendering: geometricPrecision;
 }
 
-.score-head {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  gap: 0.35rem 0.75rem;
-  padding: 0.15rem 0.35rem 1rem;
-  border-bottom: none;
-  position: relative;
-  z-index: 2;
+.score-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
 }
 
 .score-composer {
@@ -207,41 +199,67 @@ a {
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   color: var(--ink);
-  justify-self: start;
-}
-
-.score-title {
-  margin: 0;
-  font-family: var(--font-display), "Shippori Mincho", serif;
-  font-weight: 700;
-  font-size: clamp(1.45rem, 3.2vw, 2.1rem);
-  letter-spacing: 0.06em;
-  line-height: 1.2;
-  text-align: center;
-  justify-self: center;
-  grid-column: 2;
 }
 
 .score-tempo {
   margin: 0;
   font-size: 0.78rem;
   color: var(--muted);
-  justify-self: end;
   font-variant-numeric: tabular-nums;
 }
 
+.score-title {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-display), "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: clamp(1.55rem, 3.2vw, 2.2rem);
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-align: center;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.score-prompt {
+  width: min(34rem, 100%);
+  justify-self: center;
+  min-height: 3.6rem;
+  max-height: 7rem;
+  resize: vertical;
+  border: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display), "Shippori Mincho", serif;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  padding: 0.35rem 0.75rem 0.55rem;
+  caret-color: var(--signal);
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+.score-prompt::placeholder {
+  color: color-mix(in srgb, var(--muted) 65%, transparent);
+  text-align: center;
+}
+
+.score-prompt:focus {
+  outline: none;
+  border-bottom-color: color-mix(in srgb, var(--signal) 55%, transparent);
+}
+
 .score-staves {
-  position: absolute;
-  left: 1.1rem;
-  right: 1.1rem;
-  top: 4.6rem;
-  bottom: 4.4rem;
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
   gap: var(--system-gap);
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.15rem 0.5rem;
   pointer-events: none;
-  z-index: 0;
 }
 
 .score-system {
@@ -259,28 +277,25 @@ a {
   gap: 0.15rem;
   justify-self: start;
   z-index: 1;
-  margin-left: 0.15rem;
+  margin-left: 0.1rem;
 }
 
 .score-clef {
   color: var(--ink);
-  font-size: 3.1rem;
+  font-size: 2.9rem;
   line-height: 0.85;
   font-family: "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif;
-  transform: translateY(0.12rem);
+  transform: translateY(0.1rem);
 }
 
 .score-time {
   display: grid;
   font-family: var(--font-display), "Shippori Mincho", serif;
-  font-style: normal;
   font-weight: 700;
   font-size: 0.95rem;
   line-height: 1;
-  letter-spacing: 0;
   color: var(--ink);
   gap: 0.15rem;
-  margin-left: 0.1rem;
 }
 
 .score-time em {
@@ -292,7 +307,6 @@ a {
   grid-template-rows: repeat(5, auto);
   gap: var(--staff-gap);
   width: 100%;
-  padding-right: 0.1rem;
 }
 
 .score-staff span {
@@ -343,70 +357,87 @@ a {
   border: 0;
 }
 
-.score-prompt {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  min-height: 17rem;
-  resize: vertical;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font-family: var(--font-display), "Shippori Mincho", serif;
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.95;
-  padding: 0.65rem 1.1rem 0.6rem 3.9rem;
-  caret-color: var(--signal);
-  -webkit-font-smoothing: auto;
-  -moz-osx-font-smoothing: auto;
-}
-
-.score-prompt::placeholder {
-  color: color-mix(in srgb, var(--muted) 65%, transparent);
-}
-
-.score-prompt:focus {
-  outline: none;
-}
-
 .score-actions {
-  position: relative;
-  z-index: 2;
   display: flex;
+  justify-content: center;
   gap: 0.75rem;
-  margin-top: 0.85rem;
-  padding-top: 0.75rem;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
   border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
   flex-wrap: wrap;
 }
 
 .stand-ledge {
-  width: 100%;
-  height: 0.85rem;
-  margin-top: -0.15rem;
-  background: linear-gradient(180deg, var(--wood-mid) 0%, var(--wood) 55%, var(--wood-edge) 100%);
+  position: relative;
+  width: calc(100% + 1.4rem);
+  margin: 0.55rem -0.7rem 0;
+  height: 1.15rem;
+  background: linear-gradient(180deg, #6a5a4e 0%, var(--wood) 45%, var(--wood-edge) 100%);
+  border: 1px solid var(--wood-edge);
+  box-shadow: 0 3px 0 #1c1713;
+}
+
+.stand-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.35rem;
+  height: 0.4rem;
+  background: linear-gradient(180deg, #4a3f37, var(--wood-edge));
+  border: 1px solid var(--wood-edge);
+}
+
+.stand-joint {
+  width: 1.6rem;
+  height: 0.7rem;
+  margin-top: 0.15rem;
+  background: linear-gradient(180deg, #6e5f53, var(--wood-edge));
   border-radius: 1px;
-  box-shadow: 0 2px 0 var(--wood-edge);
+  border: 1px solid var(--wood-edge);
 }
 
 .stand-pole {
-  width: 0.7rem;
-  height: clamp(4.5rem, 9vw, 7.5rem);
+  width: 0.75rem;
+  height: clamp(4.75rem, 9vw, 7.75rem);
   background: linear-gradient(90deg, var(--wood-edge), var(--wood-mid) 40%, var(--wood) 70%, var(--wood-edge));
   border-radius: 1px;
 }
 
 .stand-base {
-  width: min(14rem, 58%);
-  height: 0.7rem;
-  background: linear-gradient(180deg, var(--wood-mid), var(--wood-edge));
-  border-radius: 1px;
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
+  position: relative;
+  width: min(16rem, 70%);
+  height: 0.55rem;
+  margin-top: 0.1rem;
 }
 
-/* PC: 譜面台を画面の主役サイズに */
+.stand-foot {
+  position: absolute;
+  top: 0;
+  height: 0.55rem;
+  background: linear-gradient(180deg, var(--wood-mid), var(--wood-edge));
+  border-radius: 1px;
+}
+
+.stand-foot-c {
+  left: 50%;
+  width: 55%;
+  transform: translateX(-50%);
+}
+
+.stand-foot-l {
+  left: 0;
+  width: 42%;
+  transform: rotate(-16deg);
+  transform-origin: right center;
+}
+
+.stand-foot-r {
+  right: 0;
+  width: 42%;
+  transform: rotate(16deg);
+  transform-origin: left center;
+}
+
 @media (min-width: 900px) {
   .stand-stage {
     padding: 2.5rem 2rem 4rem;
@@ -416,20 +447,15 @@ a {
     width: min(56rem, 92vw);
   }
 
-  .score-sheet {
-    --staff-gap: 10px;
-    --system-gap: 2.35rem;
-    width: min(50rem, 90%);
-    min-height: 36rem;
-    padding: 2rem 2.25rem 1.75rem 2rem;
-    box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, white 55%, transparent),
-      0 22px 40px color-mix(in srgb, var(--ink) 14%, transparent),
-      0 3px 0 color-mix(in srgb, var(--ink) 7%, transparent);
+  .stand-plate {
+    padding: 1.35rem 1.45rem 0;
   }
 
-  .score-head {
-    padding: 0.25rem 0.5rem 1.25rem;
+  .score-sheet {
+    --staff-gap: 10px;
+    --system-gap: 2.2rem;
+    min-height: 34rem;
+    padding: 1.75rem 2.1rem 1.5rem;
   }
 
   .score-composer,
@@ -439,13 +465,13 @@ a {
 
   .score-title {
     font-size: clamp(1.9rem, 2.4vw, 2.55rem);
+    letter-spacing: 0.16em;
   }
 
-  .score-staves {
-    left: 1.6rem;
-    right: 1.6rem;
-    top: 5.5rem;
-    bottom: 5.2rem;
+  .score-prompt {
+    width: min(40rem, 92%);
+    min-height: 4.2rem;
+    font-size: 1.28rem;
   }
 
   .score-system {
@@ -453,100 +479,74 @@ a {
   }
 
   .score-clef {
-    font-size: 3.8rem;
+    font-size: 3.6rem;
   }
 
   .score-time {
-    font-size: 1.15rem;
-    gap: 0.2rem;
+    font-size: 1.1rem;
   }
 
   .score-staff span {
-    height: 1.6px;
+    height: 1.55px;
   }
 
   .score-bar {
     left: 4.4rem;
   }
 
-  .score-prompt {
-    min-height: 22rem;
-    font-size: 1.28rem;
-    line-height: 2.05;
-    padding: 0.75rem 1.35rem 0.75rem 4.6rem;
-  }
-
-  .score-actions {
-    margin-top: 1.1rem;
-    padding-top: 1rem;
-  }
-
   .stand-ledge {
-    height: 1.05rem;
+    height: 1.35rem;
+    width: calc(100% + 1.8rem);
+    margin-left: -0.9rem;
+    margin-right: -0.9rem;
   }
 
   .stand-pole {
-    width: 0.85rem;
+    width: 0.9rem;
     height: clamp(6rem, 10vh, 9rem);
   }
 
   .stand-base {
-    width: min(18rem, 42%);
-    height: 0.85rem;
+    width: min(20rem, 48%);
   }
 }
 
 @media (min-width: 1280px) {
   .music-stand {
-    width: min(62rem, 88vw);
+    width: min(60rem, 88vw);
   }
 
   .score-sheet {
-    width: min(54rem, 88%);
-    min-height: 40rem;
+    min-height: 36rem;
   }
 
   .score-prompt {
-    min-height: 24rem;
     font-size: 1.35rem;
   }
 }
 
 @media (max-width: 520px) {
+  .stand-plate {
+    padding: 0.75rem 0.7rem 0;
+  }
+
   .score-sheet {
-    width: 96%;
-    padding: 1.1rem 0.85rem 1rem;
+    padding: 1rem 0.85rem 1rem;
     min-height: 24rem;
   }
 
-  .score-head {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    text-align: center;
-  }
-
-  .score-composer,
-  .score-tempo {
-    justify-self: center;
-  }
-
   .score-title {
-    grid-column: 1;
-  }
-
-  .score-staves {
-    top: 5.4rem;
-    left: 0.75rem;
-    right: 0.75rem;
+    letter-spacing: 0.08em;
+    white-space: normal;
   }
 
   .score-prompt {
-    padding-left: 3.4rem;
-    min-height: 12.5rem;
+    width: 100%;
+    font-size: 1.02rem;
   }
 
   .score-clef {
-    font-size: 2.4rem;
+    font-size: 2.35rem;
   }
 
   .score-system {
@@ -555,6 +555,12 @@ a {
 
   .score-bar {
     left: 3.15rem;
+  }
+
+  .stand-ledge {
+    width: calc(100% + 0.9rem);
+    margin-left: -0.45rem;
+    margin-right: -0.45rem;
   }
 }
 

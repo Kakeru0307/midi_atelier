@@ -153,13 +153,28 @@ export default function GeneratePage() {
   return (
     <main className="stand-stage">
       <div className="music-stand" aria-label="譜面台">
-        <div className="stand-desk">
+        <div className="stand-plate">
           <form className="score-sheet" onSubmit={onSubmit}>
-            <header className="score-head">
+            <header className="score-meta">
               <p className="score-composer">midi atelier</p>
-              <h1 className="score-title">音を集める</h1>
               <p className="score-tempo">♩ = —</p>
             </header>
+
+            <h1 className="score-title">音を集める</h1>
+
+            <label htmlFor="prompt" className="visually-hidden">
+              感情の文
+            </label>
+            <textarea
+              id="prompt"
+              className="score-prompt"
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              required
+              minLength={2}
+              placeholder="夕暮れの港で鳴る、少し速いロック"
+              rows={2}
+            />
 
             <div className="score-staves" aria-hidden="true">
               {[0, 1, 2].map((sys) => (
@@ -187,20 +202,6 @@ export default function GeneratePage() {
               ))}
             </div>
 
-            <label htmlFor="prompt" className="visually-hidden">
-              文
-            </label>
-            <textarea
-              id="prompt"
-              className="score-prompt"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              required
-              minLength={2}
-              placeholder="夕暮れの港で鳴る、少し速いロック"
-              rows={6}
-            />
-
             <div className="score-actions">
               <button className="btn" type="submit" disabled={busy || !ready}>
                 音を集める
@@ -208,10 +209,19 @@ export default function GeneratePage() {
             </div>
             {error ? <p className="err">{error}</p> : null}
           </form>
-          <div className="stand-ledge" aria-hidden="true" />
+
+          <div className="stand-ledge" aria-hidden="true">
+            <span className="stand-lip" />
+          </div>
         </div>
+
+        <div className="stand-joint" aria-hidden="true" />
         <div className="stand-pole" aria-hidden="true" />
-        <div className="stand-base" aria-hidden="true" />
+        <div className="stand-base" aria-hidden="true">
+          <span className="stand-foot stand-foot-l" />
+          <span className="stand-foot stand-foot-r" />
+          <span className="stand-foot stand-foot-c" />
+        </div>
       </div>
       <JobModal
         open={modalOpen}
