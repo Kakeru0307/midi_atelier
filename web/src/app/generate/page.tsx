@@ -203,14 +203,14 @@ export default function GeneratePage() {
                 filter="url(#softShade)"
               />
 
-              {/* outer frame — 下辺も譜面と同一平面 */}
+              {/* outer frame（下は譜面の裏。桟は HTML の desk-lip） */}
               <path
-                d="M52 118 H588 V338 H52 Z"
+                d="M52 118 H588 V348 H52 Z"
                 fill="url(#woodFace)"
                 opacity="0.96"
               />
               <path
-                d="M68 132 H572 V318 H68 Z"
+                d="M68 132 H572 V336 H68 Z"
                 fill="#2a160f"
                 opacity="0.35"
               />
@@ -222,7 +222,7 @@ export default function GeneratePage() {
                   x={x}
                   y={132}
                   width="18"
-                  height="186"
+                  height="204"
                   rx="2"
                   fill="url(#woodFace)"
                   stroke="#2a160f"
@@ -235,27 +235,9 @@ export default function GeneratePage() {
                 x="308"
                 y="120"
                 width="24"
-                height="218"
+                height="228"
                 rx="2"
                 fill="url(#woodEdge)"
-              />
-
-              {/* 下桟：譜面下辺と平行・同一平面の細い帯だけ */}
-              <rect
-                x="52"
-                y="320"
-                width="536"
-                height="18"
-                fill="url(#woodFace)"
-              />
-              <line
-                x1="56"
-                y1="328"
-                x2="584"
-                y2="328"
-                stroke="#c48962"
-                strokeWidth="1"
-                opacity="0.45"
               />
             </svg>
           </div>
@@ -313,6 +295,9 @@ export default function GeneratePage() {
             </div>
             {error ? <p className="err">{error}</p> : null}
           </form>
+
+          {/* 譜面の下辺を受ける桟（譜面の前・平行） */}
+          <div className="desk-lip" aria-hidden="true" />
           </div>
         </div>
 

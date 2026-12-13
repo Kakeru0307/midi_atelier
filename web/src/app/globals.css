@@ -172,15 +172,22 @@ a {
 }
 
 .stand-stage-scroll .score-sheet {
-  left: 10%;
-  right: 10%;
-  top: 20%;
-  /* 平行桟のすぐ上に載せる */
-  bottom: 18%;
+  left: 9%;
+  right: 9%;
+  top: 18%;
+  /* 桟の裏に下辺を差し込む */
+  bottom: calc(5.2% + 0.15rem);
   --staff-gap: 9px;
   --system-gap: 1.55rem;
   padding: 1.1rem 1.35rem 1rem;
   font-size: 1.05em;
+}
+
+.stand-stage-scroll .desk-lip {
+  left: 7%;
+  right: 7%;
+  bottom: 5.2%;
+  height: 1.35rem;
 }
 
 .stand-stage-scroll .stand-stem {
@@ -258,14 +265,36 @@ a {
   pointer-events: none;
 }
 
+/* 譜面を受ける桟：譜面の手前・下辺と平行 */
+.desk-lip {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 5.5%;
+  height: 1.1rem;
+  z-index: 5;
+  pointer-events: none;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    #a86a48 0%,
+    #6a3826 42%,
+    #3f2116 100%
+  );
+  box-shadow:
+    0 4px 10px color-mix(in srgb, #1a0c08 28%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #c48962 55%, transparent);
+}
+
 .score-sheet {
   --staff-gap: 7px;
   --system-gap: 1.35rem;
   position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 24%;
-  bottom: 20%;
+  left: 11%;
+  right: 11%;
+  top: 22%;
+  /* 下辺を桟の裏に差し込む */
+  bottom: calc(5.5% + 0.12rem);
   z-index: 3;
   margin: 0;
   min-height: 0;
@@ -274,8 +303,8 @@ a {
   border: 1px solid color-mix(in srgb, var(--line) 65%, #b7a78f 35%);
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
-    0 10px 18px color-mix(in srgb, #1a0c08 20%, transparent),
-    0 1px 0 color-mix(in srgb, var(--ink) 8%, transparent);
+    0 2px 0 color-mix(in srgb, #1a0c08 12%, transparent),
+    0 8px 14px color-mix(in srgb, #1a0c08 12%, transparent);
   display: grid;
   grid-template-columns: 1fr;
   gap: 0.4rem;
@@ -576,21 +605,27 @@ a {
   .score-sheet {
     --staff-gap: 9px;
     --system-gap: 1.6rem;
-    left: 13%;
-    right: 13%;
-    top: 25%;
-    bottom: 19%;
+    left: 12%;
+    right: 12%;
+    top: 23%;
+    bottom: calc(5.5% + 0.15rem);
     padding: 1.1rem 1.35rem 0.95rem;
     transform: none;
   }
   .stand-stage-scroll .score-sheet {
-    left: 11%;
-    right: 11%;
-    top: 21%;
-    bottom: 17%;
+    left: 9%;
+    right: 9%;
+    top: 18%;
+    bottom: calc(5.2% + 0.15rem);
     --staff-gap: 11px;
     --system-gap: 1.85rem;
     padding: 1.35rem 1.75rem 1.2rem;
+  }
+  .stand-stage-scroll .desk-lip {
+    left: 6.5%;
+    right: 6.5%;
+    bottom: 5.2%;
+    height: 1.4rem;
   }
   .score-prompt {
     font-size: clamp(1.55rem, 2.2vw, 2.15rem);
@@ -620,12 +655,18 @@ a {
 @media (max-width: 520px) {
   .desk-rack { transform: none; }
   .score-sheet {
-    left: 9%;
-    right: 9%;
-    top: 22%;
-    bottom: 18%;
+    left: 8%;
+    right: 8%;
+    top: 20%;
+    bottom: calc(6.5% + 0.3rem);
     padding: 0.7rem 0.7rem 0.65rem;
     transform: none;
+  }
+  .desk-lip {
+    left: 6%;
+    right: 6%;
+    bottom: 6.5%;
+    height: 1rem;
   }
   .score-prompt {
     font-size: 1.2rem;
