@@ -523,11 +523,21 @@ a {
   min-height: calc(var(--staff-gap) * 4 + 2px);
 }
 
+/* 先頭段だけト音記号＋拍子。以降は五線のインデントだけ揃える */
+.score-system-first {
+  grid-template-columns: 3.4rem 1fr;
+}
+
+.score-system-first .score-bar {
+  left: 3.55rem;
+}
+
 .score-clef-wrap {
   display: flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.15rem;
   z-index: 1;
+  min-height: 1px;
 }
 
 .score-clef {

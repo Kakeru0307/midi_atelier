@@ -197,14 +197,19 @@ export default function GeneratePage() {
 
             <div className="score-staves" aria-hidden="true">
               {[0, 1, 2].map((sys) => (
-                <div key={sys} className="score-system">
+                <div
+                  key={sys}
+                  className={`score-system${sys === 0 ? " score-system-first" : ""}`}
+                >
                   <div className="score-clef-wrap">
-                    <span className="score-clef">𝄞</span>
                     {sys === 0 ? (
-                      <span className="score-time">
-                        <em>4</em>
-                        <em>4</em>
-                      </span>
+                      <>
+                        <span className="score-clef">𝄞</span>
+                        <span className="score-time">
+                          <em>4</em>
+                          <em>4</em>
+                        </span>
+                      </>
                     ) : null}
                   </div>
                   <div className="score-staff">
@@ -215,7 +220,7 @@ export default function GeneratePage() {
                     <span />
                   </div>
                   <span className="score-bar" />
-                  <span className="score-bar score-bar-mid" />
+                  {sys === 0 ? <span className="score-bar score-bar-mid" /> : null}
                   <span className="score-bar score-bar-end" />
                 </div>
               ))}
