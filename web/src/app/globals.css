@@ -780,7 +780,6 @@ a {
     min-height: 2.6rem;
   }
   .score-clef { font-size: 1.85rem; }
-  .score-system { grid-template-columns: 2.8rem 1fr; }
   .stand-tripod { height: 3rem; }
 }
 
