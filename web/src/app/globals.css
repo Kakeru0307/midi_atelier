@@ -565,53 +565,27 @@ a {
 
 .score-time em { font-style: normal; }
 
-.score-staff {
-  --bar: color-mix(in srgb, var(--ink) 82%, #4a463e);
-  position: relative;
-  width: 100%;
-  min-width: 0;
-  /* 左端・1/4・2/4・3/4・右端複縦線を一括（全段で同じ） */
-  background-image:
-    linear-gradient(var(--bar), var(--bar)),
-    linear-gradient(var(--bar), var(--bar)),
-    linear-gradient(var(--bar), var(--bar)),
-    linear-gradient(var(--bar), var(--bar)),
-    linear-gradient(
-      90deg,
-      var(--bar) 0,
-      var(--bar) 28%,
-      transparent 28%,
-      transparent 46%,
-      var(--bar) 46%,
-      var(--bar) 100%
-    );
-  background-size:
-    1.25px 100%,
-    1.25px 100%,
-    1.25px 100%,
-    1.25px 100%,
-    5px 100%;
-  background-position:
-    left 0 top 0,
-    25% 0,
-    50% 0,
-    75% 0,
-    right 0 top 0;
-  background-repeat: no-repeat;
-}
-
-.score-staff-lines {
-  display: grid;
-  grid-template-rows: repeat(5, auto);
-  gap: var(--staff-gap);
-  width: 100%;
-}
-
-.score-staff-lines span {
+.score-staff-svg {
   display: block;
-  height: 1.2px;
-  background: color-mix(in srgb, var(--ink) 78%, #4a463e);
   width: 100%;
+  height: calc(var(--staff-gap) * 4 + 8px);
+  overflow: visible;
+}
+
+.score-staff-h {
+  stroke: color-mix(in srgb, var(--ink) 78%, #4a463e);
+  stroke-width: 1.15;
+  vector-effect: non-scaling-stroke;
+}
+
+.score-staff-v {
+  stroke: color-mix(in srgb, var(--ink) 82%, #4a463e);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.score-staff-v-thick {
+  stroke-width: 2.6;
 }
 
 .visually-hidden {

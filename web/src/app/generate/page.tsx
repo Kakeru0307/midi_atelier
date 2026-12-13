@@ -216,15 +216,47 @@ export default function GeneratePage() {
                       </>
                     ) : null}
                   </div>
-                  <div className="score-staff">
-                    <div className="score-staff-lines">
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                  </div>
+                  {/* SVG: 五線ちょうど5本＋小節線4区画（縦に全段揃い） */}
+                  <svg
+                    className="score-staff-svg"
+                    viewBox="0 0 400 36"
+                    preserveAspectRatio="none"
+                  >
+                    {[4, 11, 18, 25, 32].map((y) => (
+                      <line
+                        key={`h${y}`}
+                        x1="0"
+                        y1={y}
+                        x2="400"
+                        y2={y}
+                        className="score-staff-h"
+                      />
+                    ))}
+                    {[0, 100, 200, 300].map((x) => (
+                      <line
+                        key={`v${x}`}
+                        x1={x}
+                        y1="4"
+                        x2={x}
+                        y2="32"
+                        className="score-staff-v"
+                      />
+                    ))}
+                    <line
+                      x1="394"
+                      y1="4"
+                      x2="394"
+                      y2="32"
+                      className="score-staff-v"
+                    />
+                    <line
+                      x1="398.5"
+                      y1="4"
+                      x2="398.5"
+                      y2="32"
+                      className="score-staff-v score-staff-v-thick"
+                    />
+                  </svg>
                 </div>
               ))}
             </div>
