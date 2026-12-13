@@ -154,7 +154,7 @@ a {
   overflow: hidden;
 }
 
-/* 奥に同じ台を並べて遠近（手前が本体） */
+/* 奥に同じ台＋棒（透視は控えめ。色は手前と同じ木色） */
 .stand-hall {
   position: absolute;
   inset: 0 0 auto 0;
@@ -175,6 +175,7 @@ a {
   transform-style: preserve-3d;
   display: grid;
   justify-items: center;
+  opacity: 1;
 }
 
 .stand-echo .desk-rack {
@@ -182,7 +183,6 @@ a {
   filter: none;
 }
 
-/* 奥の棒（色いじりなし・同じ木色で薄く） */
 .stand-echo-stem {
   display: grid;
   justify-items: center;
@@ -194,7 +194,8 @@ a {
   width: 1.35rem;
   height: 1.35rem;
   border-radius: 50%;
-  background: #6a3826;
+  background:
+    radial-gradient(circle at 32% 28%, #c48962, #7a4530 42%, #3a1f14 78%);
   margin-bottom: 0.15rem;
 }
 
@@ -202,12 +203,11 @@ a {
   width: 1.15rem;
   height: clamp(10rem, 28vh, 18rem);
   border-radius: 999px;
-  background: #6a3826;
+  background: linear-gradient(90deg, #3a1f14 0%, #8a4f36 38%, #6a3826 62%, #2c160f 100%);
 }
 
 .stand-echo-1 {
   transform: translate(-50%, 4%) translateZ(-120px) scale(0.72);
-  opacity: 0.5;
   z-index: 1;
 }
 
@@ -217,19 +217,16 @@ a {
 
 .stand-echo-2 {
   transform: translate(-50%, -2%) translateZ(-280px) scale(0.48);
-  opacity: 0.35;
   z-index: 0;
 }
 
 .stand-echo-3 {
   transform: translate(-50%, -6%) translateZ(-460px) scale(0.3);
-  opacity: 0.22;
   z-index: 0;
 }
 
 .stand-echo-4 {
   transform: translate(-50%, -9%) translateZ(-640px) scale(0.16);
-  opacity: 0.12;
   z-index: 0;
 }
 
