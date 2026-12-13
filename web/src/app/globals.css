@@ -1069,16 +1069,16 @@ a {
 .btn.score-pick-on-lip {
   position: absolute;
   left: 50%;
-  /* リップ上面 (~75%) に本体が乗るように下げる */
-  top: 78%;
+  /* リップ上面に乗る実物サイズ感 */
+  top: 79%;
   z-index: 6;
-  width: 6.6rem;
-  height: 7.7rem;
+  width: 3.1rem;
+  height: 3.65rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, -8%) rotate(80deg);
+  transform: translate(-50%, -6%) rotate(80deg);
   border-radius: 0;
   background: #7ec8e0;
   color: #143748;
@@ -1089,19 +1089,18 @@ a {
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
-  /* 台に落ちる影（接地感） */
   filter:
-    drop-shadow(0 6px 2px color-mix(in srgb, #1a0c08 35%, transparent))
-    drop-shadow(0 2px 1px color-mix(in srgb, #1a0c08 22%, transparent));
+    drop-shadow(0 3px 1px color-mix(in srgb, #1a0c08 32%, transparent))
+    drop-shadow(0 1px 1px color-mix(in srgb, #1a0c08 18%, transparent));
 }
 
 .btn.score-pick-on-lip .btn-pick-label {
   display: block;
-  max-width: 4.2rem;
-  font-size: 0.72rem;
+  max-width: 2.4rem;
+  font-size: 0.48rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.2;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
   text-align: center;
   color: #143748;
   transform: rotate(-80deg);
@@ -1111,8 +1110,8 @@ a {
   background: #8fd2e8;
   filter:
     brightness(1.03)
-    drop-shadow(0 6px 2px color-mix(in srgb, #1a0c08 35%, transparent))
-    drop-shadow(0 2px 1px color-mix(in srgb, #1a0c08 22%, transparent));
+    drop-shadow(0 3px 1px color-mix(in srgb, #1a0c08 32%, transparent))
+    drop-shadow(0 1px 1px color-mix(in srgb, #1a0c08 18%, transparent));
 }
 
 .btn-ghost {
