@@ -1,7 +1,5 @@
 import Link from "next/link";
 
-const PARTS = ["ギター", "ベース", "ドラム", "リード"] as const;
-
 const GENRES = [
   "ロック",
   "バラード",
@@ -41,11 +39,6 @@ export default function HomePage() {
       <section id="parts" className="parts" aria-label="編成">
         <p className="section-kicker">編成</p>
         <h2 className="section-title">ギター・ベース・ドラム・リード</h2>
-        <ul className="parts-list">
-          {PARTS.map((name) => (
-            <li key={name}>{name}</li>
-          ))}
-        </ul>
       </section>
 
       <section id="benefits" className="benefits benefits-dense" aria-label="できること">

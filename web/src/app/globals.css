@@ -773,23 +773,6 @@ a {
   border-top: 1px solid var(--line);
 }
 
-.parts-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
-  margin: 0.35rem 0 0;
-  padding: 0;
-  list-style: none;
-  font-family: var(--font-display), "Shippori Mincho", serif;
-  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
-  letter-spacing: 0.06em;
-  color: var(--ink);
-}
-
-.parts-list li {
-  margin: 0;
-}
-
 .benefits {
   width: min(920px, 100%);
   margin: 0 auto;
