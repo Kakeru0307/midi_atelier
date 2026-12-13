@@ -153,6 +153,7 @@ export default function GeneratePage() {
     <main className="stand-stage stand-stage-scroll">
       <div className="music-stand" aria-label="譜面台">
         <div className="desk-scene">
+          <div className="desk-rig">
           <div className="desk-rack" aria-hidden="true">
             <svg
               className="desk-rack-svg"
@@ -315,6 +316,7 @@ export default function GeneratePage() {
             </div>
             {error ? <p className="err">{error}</p> : null}
           </form>
+          </div>
         </div>
 
         <p className="stand-scroll-hint">

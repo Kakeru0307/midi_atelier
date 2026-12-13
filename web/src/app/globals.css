@@ -168,8 +168,7 @@ a {
 }
 
 .stand-stage-scroll .desk-rack {
-  transform: rotateX(12deg);
-  transform-origin: 50% 92%;
+  transform: none;
 }
 
 .stand-stage-scroll .score-sheet {
@@ -254,25 +253,33 @@ a {
   to { opacity: 1; transform: none; }
 }
 
-/* 斜めに載せてから正面の平面へ。終端は transform なし＝文字シャープ */
-@keyframes score-place {
+/*
+  視点を下から斜め → 上から見下ろしへ。
+  譜面台の面が画面と平行（平面）になる。こっちに倒す動きではない。
+  終端 transform なし＝文字シャープ。
+*/
+@keyframes look-down-onto-stand {
   0% {
-    opacity: 0;
-    transform: translateY(-3.2rem) rotateX(28deg) scale(0.96);
-    box-shadow:
-      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
-      0 28px 40px color-mix(in srgb, #1a0c08 10%, transparent);
+    opacity: 0.72;
+    transform: rotateX(58deg) translateY(2.2rem) scale(0.9);
   }
-  55% {
+  62% {
     opacity: 1;
-    transform: translateY(0.35rem) rotateX(14deg) scale(1);
-  }
-  78% {
-    transform: translateY(-0.08rem) rotateX(4deg);
+    transform: rotateX(22deg) translateY(0.4rem) scale(0.98);
   }
   100% {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes score-settle {
+  0% {
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
+      0 22px 34px color-mix(in srgb, #1a0c08 10%, transparent);
+  }
+  100% {
     box-shadow:
       inset 0 0 0 1px color-mix(in srgb, white 50%, transparent),
       0 8px 16px color-mix(in srgb, #1a0c08 18%, transparent),
@@ -283,16 +290,24 @@ a {
 .desk-scene {
   position: relative;
   width: 100%;
-  perspective: 1400px;
+  perspective: 1600px;
+  perspective-origin: 50% 20%;
   animation: stand-assemble 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.desk-rig {
+  position: relative;
+  width: 100%;
+  transform-origin: 50% 78%;
+  transform-style: preserve-3d;
+  animation: look-down-onto-stand 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .desk-rack {
   position: relative;
   width: 100%;
-  transform: rotateX(16deg);
-  transform-origin: 50% 88%;
-  filter: drop-shadow(0 22px 28px color-mix(in srgb, #1a0c08 28%, transparent));
+  transform: none;
+  filter: drop-shadow(0 18px 26px color-mix(in srgb, #1a0c08 26%, transparent));
 }
 
 .desk-rack-svg {
@@ -330,8 +345,7 @@ a {
   text-rendering: geometricPrecision;
   transform: none;
   transform-origin: 50% 100%;
-  animation: score-place 1.15s cubic-bezier(0.22, 1.05, 0.36, 1) 0.18s both;
-  perspective: 900px;
+  animation: score-settle 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
 }
 
 .score-meta {
@@ -619,8 +633,8 @@ a {
   .stand-stage-scroll { padding: 1.25rem 1.25rem 4.5rem; }
   .music-stand { width: min(52rem, 90vw); }
   .stand-stage-scroll .music-stand { width: min(78rem, 96vw); }
-  .desk-rack { transform: rotateX(20deg); }
-  .stand-stage-scroll .desk-rack { transform: rotateX(14deg); }
+  .desk-rack { transform: none; }
+  .stand-stage-scroll .desk-rack { transform: none; }
   .score-sheet {
     --staff-gap: 9px;
     --system-gap: 1.6rem;
@@ -666,7 +680,7 @@ a {
 }
 
 @media (max-width: 520px) {
-  .desk-rack { transform: rotateX(12deg); }
+  .desk-rack { transform: none; }
   .score-sheet {
     left: 9%;
     right: 9%;
@@ -688,6 +702,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .desk-scene,
+  .desk-rig,
   .score-sheet,
   .stand-stem,
   .stand-tripod {
