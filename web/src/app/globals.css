@@ -1050,7 +1050,7 @@ a {
 .btn.score-pick-on-lip {
   position: absolute;
   left: 50%;
-  top: 77.5%;
+  top: 76%;
   z-index: 6;
   width: 4.4rem;
   height: 5.35rem;
@@ -1058,7 +1058,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transform: translate(-50%, -12%) rotate(80deg);
+  transform: translate(-50%, -14%) rotate(80deg);
   border-radius: 0;
   /* セルロイドっぽい淡いクリーム＋水色寄り */
   background:
