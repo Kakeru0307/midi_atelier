@@ -1021,12 +1021,12 @@ a {
   top: 76%;
   z-index: 6;
   /* 台（desk-rig）幅に連動。画面が変われば台と一緒に伸縮 */
-  width: 6.5cqi;
-  height: 7.9cqi;
-  min-width: 2.4rem;
-  min-height: 2.9rem;
-  max-width: 7rem;
-  max-height: 8.5rem;
+  width: 4.8cqi;
+  height: 5.85cqi;
+  min-width: 2rem;
+  min-height: 2.45rem;
+  max-width: 5.2rem;
+  max-height: 6.3rem;
   padding: 0;
   display: inline-flex;
   align-items: center;
