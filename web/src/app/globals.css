@@ -324,11 +324,16 @@ a {
   transform: none;
 }
 
+.stand-stage-scroll .desk-scene,
+.stand-stage-scroll .desk-rig {
+  overflow: visible;
+}
+
 .stand-stage-scroll .score-sheet {
-  /* 大きく打つ。下辺は一体の支え上面（~300/400）に載せる */
+  /* 横はそのまま。縦だけ伸ばし、上は台のアーチからはみ出す */
   left: 10%;
   right: 10%;
-  top: 24%;
+  top: -6%;
   bottom: 24%;
   --staff-gap: 9px;
   --system-gap: 1.55rem;
@@ -756,7 +761,7 @@ a {
   .stand-stage-scroll .score-sheet {
     left: 10%;
     right: 10%;
-    top: 23%;
+    top: -6%;
     bottom: 24%;
     --staff-gap: 11px;
     --system-gap: 1.85rem;
