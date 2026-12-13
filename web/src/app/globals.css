@@ -175,8 +175,8 @@ a {
   left: 10%;
   right: 10%;
   top: 20%;
-  /* 平行桟の上面に載せる */
-  bottom: 22%;
+  /* 平行桟のすぐ上に載せる */
+  bottom: 18%;
   --staff-gap: 9px;
   --system-gap: 1.55rem;
   padding: 1.1rem 1.35rem 1rem;
@@ -587,7 +587,7 @@ a {
     left: 11%;
     right: 11%;
     top: 21%;
-    bottom: 21%;
+    bottom: 17%;
     --staff-gap: 11px;
     --system-gap: 1.85rem;
     padding: 1.35rem 1.75rem 1.2rem;
