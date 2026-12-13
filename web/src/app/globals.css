@@ -163,8 +163,8 @@ a {
   bottom: 0;
   pointer-events: none;
   z-index: 0;
-  perspective: 900px;
-  perspective-origin: 50% 18%;
+  perspective: 1100px;
+  perspective-origin: 50% 12%;
   overflow: visible;
 }
 
@@ -256,40 +256,41 @@ a {
 .stand-echo-leg.c { transform: rotate(-90deg); width: 40%; }
 
 /*
-  位置関係: 右寄せで手前台の棒と被らない。
-  近いほど大きく・やや下、遠いほど小さく・やや上（床線が奥へ続く感じ）。
+  扇状: 手前台を軸に、左上／右上へ1本ずつ、さらに外側奥へ開く。
+  rotateY で正面を中央に向ける。
 */
 .stand-echo-1 {
-  transform: translate(calc(-50% + 14vw), 10%) translateZ(-100px) scale(0.9);
+  /* 手前台の右上 */
+  transform: translate(calc(-50% + 20vw), -4%) translateZ(-130px) rotateY(-20deg) scale(0.84);
   z-index: 1;
 }
 
-.stand-echo-1 .stand-echo-column {
-  height: clamp(26rem, 58vh, 44rem);
+.stand-echo-1 .stand-echo-column,
+.stand-echo-2 .stand-echo-column {
+  height: clamp(24rem, 54vh, 40rem);
 }
 
-.stand-echo-1 .stand-echo-tripod {
+.stand-echo-1 .stand-echo-tripod,
+.stand-echo-2 .stand-echo-tripod {
   width: min(24rem, 62%);
   height: 5.6rem;
 }
 
 .stand-echo-2 {
-  transform: translate(calc(-50% + 22vw), 4%) translateZ(-240px) scale(0.68);
-  z-index: 0;
-}
-
-.stand-echo-2 .stand-echo-tripod {
-  width: min(22rem, 60%);
-  height: 5.2rem;
+  /* 手前台の左上 */
+  transform: translate(calc(-50% - 20vw), -4%) translateZ(-130px) rotateY(20deg) scale(0.84);
+  z-index: 1;
 }
 
 .stand-echo-3 {
-  transform: translate(calc(-50% + 28vw), -1%) translateZ(-400px) scale(0.5);
+  /* さらに右奥へ扇開き */
+  transform: translate(calc(-50% + 34vw), -12%) translateZ(-300px) rotateY(-32deg) scale(0.56);
   z-index: 0;
 }
 
 .stand-echo-4 {
-  transform: translate(calc(-50% + 32vw), -5%) translateZ(-560px) scale(0.36);
+  /* さらに左奥へ扇開き */
+  transform: translate(calc(-50% - 34vw), -12%) translateZ(-300px) rotateY(32deg) scale(0.56);
   z-index: 0;
 }
 
