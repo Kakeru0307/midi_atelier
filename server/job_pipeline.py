@@ -92,6 +92,20 @@ def ensure_participant(label: str) -> dict[str, Any]:
     return create_participant(label)
 
 
+def get_generation_status(generation_id: str) -> str | None:
+    sb = _supabase()
+    row = (
+        sb.table("generations")
+        .select("status")
+        .eq("id", generation_id)
+        .limit(1)
+        .execute()
+    )
+    if not row.data:
+        return None
+    return str(row.data[0]["status"])
+
+
 def get_participant(participant_id: str) -> dict[str, Any] | None:
     sb = _supabase()
     row = (

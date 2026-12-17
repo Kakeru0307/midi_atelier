@@ -14,7 +14,7 @@ export default function GeneratePage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [statusLabel, setStatusLabel] = useState("受け付け中…");
   const [error, setError] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(true);
   const closeTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -34,12 +34,8 @@ export default function GeneratePage() {
     const supabase = createClient();
     supabase.auth.getSession().then(({ data }) => {
       const email = data.session?.user.email;
-      setReady(isAllowedEmail(email));
-      if (!data.session) {
-        if (!auth) setError("うまくいかなかった。もう一度試して。");
-      } else if (!isAllowedEmail(email)) {
-        setError("うまくいかなかった。もう一度試して。");
-      } else {
+      setReady(true);
+      if (data.session && isAllowedEmail(email)) {
         setError(null);
       }
     });
@@ -54,16 +50,48 @@ export default function GeneratePage() {
     const supabase = createClient();
     const { data } = await supabase.auth.getSession();
     const session = data.session;
-    if (!session || !isAllowedEmail(session.user.email)) {
-      setError("うまくいかなかった。もう一度試して。");
-      return;
-    }
+    const asGuest = !session || !isAllowedEmail(session.user.email);
 
     setBusy(true);
     setModalOpen(true);
     setStatusLabel("ジョブを開始…");
 
     try {
+      if (asGuest) {
+        const res = await fetch(`${MODAL_API_URL}/api/generate`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Guest": "1",
+          },
+          body: JSON.stringify({ text: text.trim() }),
+        });
+        if (!res.ok) {
+          throw new Error("request failed");
+        }
+        const { id } = (await res.json()) as { id: string };
+        setStatusLabel("生成中…");
+        const poll = window.setInterval(async () => {
+          const statusRes = await fetch(
+            `${MODAL_API_URL}/api/generations/${id}/status`,
+          );
+          if (!statusRes.ok) return;
+          const row = (await statusRes.json()) as { status?: string };
+          if (row.status === "ready" || row.status === "failed") {
+            setStatusLabel(row.status === "ready" ? "受け付けました" : "失敗しました");
+            if (row.status === "failed") {
+              setError("うまくいかなかった。もう一度試して。");
+            }
+            window.clearInterval(poll);
+            scheduleClose(false);
+          }
+        }, 2500);
+        closeTimer.current = window.setTimeout(() => {
+          window.clearInterval(poll);
+        }, 60 * 60 * 1000);
+        return;
+      }
+
       const res = await fetch(`${MODAL_API_URL}/api/generate`, {
         method: "POST",
         headers: {
@@ -92,12 +120,12 @@ export default function GeneratePage() {
             const row = payload.new as { status?: string; error?: string };
             if (row.status === "ready") {
               setStatusLabel("履歴へ移しました");
-              scheduleClose();
+              scheduleClose(true);
               channel.unsubscribe();
             } else if (row.status === "failed") {
               setStatusLabel("失敗しました");
               setError("うまくいかなかった。もう一度試して。");
-              scheduleClose();
+              scheduleClose(true);
               channel.unsubscribe();
             } else if (row.status === "running") {
               setStatusLabel("生成中…");
@@ -116,12 +144,12 @@ export default function GeneratePage() {
         if (row.status === "ready") {
           setStatusLabel("履歴へ移しました");
           window.clearInterval(poll);
-          scheduleClose();
+          scheduleClose(true);
         } else if (row.status === "failed") {
           setStatusLabel("失敗しました");
           setError("うまくいかなかった。もう一度試して。");
           window.clearInterval(poll);
-          scheduleClose();
+          scheduleClose(true);
         }
       }, 2500);
 
@@ -131,17 +159,17 @@ export default function GeneratePage() {
     } catch {
       setError("うまくいかなかった。もう一度試して。");
       setStatusLabel("開始できませんでした");
-      scheduleClose();
+      scheduleClose(false);
     } finally {
       setBusy(false);
     }
   }
 
-  function scheduleClose() {
+  function scheduleClose(toHistory: boolean) {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => {
       setModalOpen(false);
-      router.push("/history");
+      if (toHistory) router.push("/history");
     }, 4000);
   }
 

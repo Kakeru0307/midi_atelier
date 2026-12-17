@@ -17,6 +17,7 @@ from job_pipeline import (
     create_generation,
     create_listen_session,
     ensure_participant,
+    get_generation_status,
     get_latest_listen_session_id,
     get_listen_session,
     get_participant,
@@ -142,6 +143,14 @@ def listen_sessions_get(session_id: str):
     }
 
 
+@app.get("/api/generations/{generation_id}/status")
+def generation_status(generation_id: str):
+    status = get_generation_status(generation_id)
+    if status is None:
+        raise HTTPException(status_code=404, detail="not found")
+    return {"id": generation_id, "status": status}
+
+
 @app.get("/api/generations/{generation_id}/wav")
 def generation_wav(generation_id: str):
     path = Path(LOCAL_MIDI) / f"{generation_id}.wav"
@@ -161,10 +170,29 @@ def generate(
     background_tasks: BackgroundTasks,
     authorization: str | None = Header(default=None),
     x_participant_id: str | None = Header(default=None, alias="X-Participant-Id"),
+    x_guest: str | None = Header(default=None, alias="X-Guest"),
 ):
     text = body.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="text required")
+
+    # ホームのゲスト生成: 履歴に出さない（user_id なし）
+    if x_guest == "1":
+        try:
+            guest = ensure_participant("__guest__")
+            generation_id = create_generation(
+                text=text,
+                participant_id=guest["id"],
+            )
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(status_code=500, detail=f"db insert failed: {exc}") from exc
+        background_tasks.add_task(
+            run_generation_job,
+            generation_id,
+            guest["id"],
+            text,
+        )
+        return {"id": generation_id}
 
     # 参加者: Google Bearer なしで X-Participant-Id
     if x_participant_id:
