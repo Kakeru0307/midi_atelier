@@ -2,92 +2,62 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { createClient, getSupabaseEnv } from "@/lib/supabase/client";
-import { isAllowedEmail } from "@/lib/config";
+import { useRouter } from "next/navigation";
+import {
+  clearParticipant,
+  loadParticipant,
+  type ParticipantLocal,
+} from "@/lib/participant";
 
 export function SiteHeader() {
-  const [email, setEmail] = useState<string | null>(null);
-  const [allowed, setAllowed] = useState(false);
-  const [authReady, setAuthReady] = useState(false);
-  const supabaseConfigured = Boolean(getSupabaseEnv());
+  const router = useRouter();
+  const [participant, setParticipant] = useState<ParticipantLocal | null>(null);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!getSupabaseEnv()) {
-      setAuthReady(true);
-      return;
+    setParticipant(loadParticipant());
+    setReady(true);
+    function onStorage() {
+      setParticipant(loadParticipant());
     }
-    const supabase = createClient();
-    supabase.auth.getSession().then(({ data }) => {
-      const e = data.session?.user.email ?? null;
-      setEmail(e);
-      setAllowed(isAllowedEmail(e));
-      setAuthReady(true);
-    });
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => {
-      const e = session?.user.email ?? null;
-      setEmail(e);
-      setAllowed(isAllowedEmail(e));
-    });
-    return () => sub.subscription.unsubscribe();
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  async function signIn() {
-    if (!getSupabaseEnv()) {
-      window.alert(
-        "Supabase の環境変数が未設定です。Vercel の Production に NEXT_PUBLIC_SUPABASE_URL と NEXT_PUBLIC_SUPABASE_ANON_KEY を入れ、Redeploy してください。"
-      );
-      return;
-    }
-    const supabase = createClient();
-    const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-        skipBrowserRedirect: false,
-      },
-    });
-    if (error) {
-      window.alert(`ログイン開始に失敗: ${error.message}`);
-      return;
-    }
-    if (data.url) {
-      window.location.assign(data.url);
-    }
+  function refreshLocal() {
+    setParticipant(loadParticipant());
   }
 
-  async function signOut() {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    setEmail(null);
-    setAllowed(false);
+  function signOut() {
+    clearParticipant();
+    setParticipant(null);
+    router.push("/login");
   }
 
   return (
     <header className="site-header">
-      <Link href="/" className="brand">
+      <Link href="/" className="brand" onClick={refreshLocal}>
         midi atelier
       </Link>
       <nav className="nav">
-        <Link href="/generate">生成</Link>
-        <Link href="/history">履歴</Link>
-        {!authReady ? null : email && allowed ? (
-          <button type="button" className="linkish" onClick={signOut}>
-            ログアウト
-          </button>
+        {participant ? (
+          <Link href="/prompts">文入力</Link>
         ) : (
-          <button
-            type="button"
-            className="linkish"
-            onClick={signIn}
-            disabled={!supabaseConfigured}
-            title={
-              supabaseConfigured
-                ? undefined
-                : "Vercel に Supabase 環境変数を設定して Redeploy"
-            }
-          >
-            Google で入る
-          </button>
+          <Link href="/login">生成</Link>
+        )}
+        {!ready ? null : participant ? (
+          <>
+            <span className="nav-id" title={participant.id}>
+              {participant.label}
+            </span>
+            <button type="button" className="linkish" onClick={signOut}>
+              ログアウト
+            </button>
+          </>
+        ) : (
+          <Link href="/login" className="linkish">
+            ログイン
+          </Link>
         )}
       </nav>
     </header>
