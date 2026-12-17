@@ -183,9 +183,11 @@ function ListenPageInner() {
             ref={onAudioReady}
             key={slot.id}
             controls
+            controlsList="nodownload noplaybackrate"
             autoPlay
             preload="auto"
             src={wavUrl}
+            onContextMenu={(e) => e.preventDefault()}
             onLoadedMetadata={(e) => {
               e.currentTarget.volume = 0.5;
             }}

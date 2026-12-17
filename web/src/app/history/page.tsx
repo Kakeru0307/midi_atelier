@@ -71,7 +71,12 @@ export default function HistoryPage() {
               {row.progression ? <span>{row.progression}</span> : null}
             </div>
             {row.status === "ready" && urls[row.id] ? (
-              <audio controls controlsList="nodownload" src={urls[row.id]}>
+              <audio
+                controls
+                controlsList="nodownload noplaybackrate"
+                onContextMenu={(e) => e.preventDefault()}
+                src={urls[row.id]}
+              >
                 再生
               </audio>
             ) : null}

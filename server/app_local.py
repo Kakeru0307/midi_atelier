@@ -147,7 +147,12 @@ def generation_wav(generation_id: str):
     path = Path(LOCAL_MIDI) / f"{generation_id}.wav"
     if not path.is_file():
         raise HTTPException(status_code=404, detail="wav not ready")
-    return FileResponse(path, media_type="audio/wav", filename=f"{generation_id}.wav")
+    return FileResponse(
+        path,
+        media_type="audio/wav",
+        filename=f"{generation_id}.wav",
+        content_disposition_type="inline",
+    )
 
 
 @app.post("/api/generate")
