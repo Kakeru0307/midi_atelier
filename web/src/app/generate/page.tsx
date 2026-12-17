@@ -20,16 +20,12 @@ export default function GeneratePage() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const auth = params.get("auth");
-    if (auth === "exchange_failed") {
-      setError(`ログイン完了に失敗: ${params.get("msg") || "unknown"}`);
-    } else if (auth === "missing_code") {
-      setError("ログインの戻りに code がありません（Redirect URL を確認）");
+    if (auth === "exchange_failed" || auth === "missing_code") {
+      setError("うまくいかなかった。もう一度試して。");
     }
 
     if (!getSupabaseEnv()) {
-      setError(
-        "Supabase 環境変数が未設定です。Vercel Production に NEXT_PUBLIC_SUPABASE_URL / ANON_KEY を入れて Redeploy してください。",
-      );
+      setError("うまくいかなかった。もう一度試して。");
       return () => {
         if (closeTimer.current) window.clearTimeout(closeTimer.current);
       };
@@ -40,9 +36,9 @@ export default function GeneratePage() {
       const email = data.session?.user.email;
       setReady(isAllowedEmail(email));
       if (!data.session) {
-        if (!auth) setError("Google で入ってください");
+        if (!auth) setError("うまくいかなかった。もう一度試して。");
       } else if (!isAllowedEmail(email)) {
-        setError("このアカウントでは使えません");
+        setError("うまくいかなかった。もう一度試して。");
       } else {
         setError(null);
       }
@@ -59,7 +55,7 @@ export default function GeneratePage() {
     const { data } = await supabase.auth.getSession();
     const session = data.session;
     if (!session || !isAllowedEmail(session.user.email)) {
-      setError("許可された Google アカウントで入ってください");
+      setError("うまくいかなかった。もう一度試して。");
       return;
     }
 
@@ -77,8 +73,7 @@ export default function GeneratePage() {
         body: JSON.stringify({ text: text.trim() }),
       });
       if (!res.ok) {
-        const body = await res.text();
-        throw new Error(body || `HTTP ${res.status}`);
+        throw new Error("request failed");
       }
       const { id } = (await res.json()) as { id: string };
       setStatusLabel("生成中…");
@@ -100,8 +95,8 @@ export default function GeneratePage() {
               scheduleClose();
               channel.unsubscribe();
             } else if (row.status === "failed") {
-              setStatusLabel(row.error || "失敗しました");
-              setError(row.error || "生成に失敗しました");
+              setStatusLabel("失敗しました");
+              setError("うまくいかなかった。もう一度試して。");
               scheduleClose();
               channel.unsubscribe();
             } else if (row.status === "running") {
@@ -123,8 +118,8 @@ export default function GeneratePage() {
           window.clearInterval(poll);
           scheduleClose();
         } else if (row.status === "failed") {
-          setStatusLabel(row.error || "失敗しました");
-          setError(row.error || "生成に失敗しました");
+          setStatusLabel("失敗しました");
+          setError("うまくいかなかった。もう一度試して。");
           window.clearInterval(poll);
           scheduleClose();
         }
@@ -133,8 +128,8 @@ export default function GeneratePage() {
       closeTimer.current = window.setTimeout(() => {
         window.clearInterval(poll);
       }, 60 * 60 * 1000);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch {
+      setError("うまくいかなかった。もう一度試して。");
       setStatusLabel("開始できませんでした");
       scheduleClose();
     } finally {

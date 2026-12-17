@@ -1,19 +1,23 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
+import { clearHeardSlots, loadHeardSlots } from "@/lib/listenProgress";
 import { saveParticipant } from "@/lib/participant";
+import type { ListenSessionDetail } from "@/lib/types";
+
+function go(path: string) {
+  window.location.assign(path);
+}
 
 export default function LoginPage() {
-  const router = useRouter();
   const [label, setLabel] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    setError(null);
+    setFailed(false);
     setBusy(true);
     try {
       const res = await fetch(`${MODAL_API_URL}/api/participants`, {
@@ -22,13 +26,56 @@ export default function LoginPage() {
         body: JSON.stringify({ label: label.trim() }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.detail || `login failed (${res.status})`);
+      if (!res.ok || typeof data.id !== "string" || typeof data.label !== "string") {
+        setFailed(true);
+        return;
       }
       saveParticipant({ id: data.id, label: data.label });
-      router.push("/prompts");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+
+      const sessionId =
+        typeof data.active_session_id === "string" ? data.active_session_id : null;
+      if (!sessionId) {
+        go("/prompts");
+        return;
+      }
+
+      let heard = loadHeardSlots(sessionId);
+      const detailRes = await fetch(
+        `${MODAL_API_URL}/api/listen-sessions/${sessionId}`,
+      );
+      if (!detailRes.ok) {
+        go(`/listen/${sessionId}`);
+        return;
+      }
+      const detail = (await detailRes.json()) as ListenSessionDetail;
+      const readySlots = [...(detail.slots ?? [])]
+        .map((s) => ({ status: s.status, slot: Number(s.slot) }))
+        .filter(
+          (s) =>
+            s.status === "ready" &&
+            Number.isInteger(s.slot) &&
+            s.slot >= 0 &&
+            s.slot <= 2,
+        )
+        .sort((a, b) => a.slot - b.slot);
+
+      // 三曲とも「聞き済み」扱いになっていたら再開できるようにリセット
+      if (readySlots.length > 0 && heard.length >= 3) {
+        clearHeardSlots(sessionId);
+        heard = [];
+      }
+
+      const heardSet = new Set(heard);
+      const next = readySlots.find((s) => !heardSet.has(s.slot));
+      if (next) {
+        go(`/listen/${sessionId}?slot=${next.slot}`);
+        return;
+      }
+
+      // まだ ready が無い → 待機
+      go(`/listen/${sessionId}`);
+    } catch {
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -54,7 +101,7 @@ export default function LoginPage() {
         <button className="btn" type="submit" disabled={busy || !label.trim()}>
           {busy ? "送信中…" : "入る"}
         </button>
-        {error ? <p className="err">{error}</p> : null}
+        {failed ? <p className="err">うまくいかなかった。もう一度試して。</p> : null}
       </form>
     </main>
   );

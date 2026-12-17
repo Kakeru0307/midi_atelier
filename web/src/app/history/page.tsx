@@ -14,16 +14,14 @@ export default function HistoryPage() {
     let cancelled = false;
     (async () => {
       if (!getSupabaseEnv()) {
-        setError(
-          "Supabase 環境変数が未設定です。Vercel Production に NEXT_PUBLIC_SUPABASE_URL / ANON_KEY を入れて Redeploy してください。",
-        );
+        setError("うまくいかなかった。もう一度試して。");
         return;
       }
       const supabase = createClient();
       const { data: sessionData } = await supabase.auth.getSession();
       const email = sessionData.session?.user.email;
       if (!sessionData.session || !isAllowedEmail(email)) {
-        setError("許可された Google アカウントで入ってください");
+        setError("うまくいかなかった。もう一度試して。");
         return;
       }
 
@@ -35,7 +33,7 @@ export default function HistoryPage() {
         .order("created_at", { ascending: false });
 
       if (qErr) {
-        setError(qErr.message);
+        setError("うまくいかなかった。もう一度試して。");
         return;
       }
       if (cancelled) return;
@@ -77,8 +75,8 @@ export default function HistoryPage() {
                 再生
               </audio>
             ) : null}
-            {row.status === "failed" && row.error ? (
-              <p className="err">{row.error}</p>
+            {row.status === "failed" ? (
+              <p className="err">うまくいかなかった。</p>
             ) : null}
           </article>
         ))}

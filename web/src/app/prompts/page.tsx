@@ -12,7 +12,7 @@ export default function PromptsPage() {
   const router = useRouter();
   const [texts, setTexts] = useState<string[]>(EMPTY);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export default function PromptsPage() {
       router.replace("/login");
       return;
     }
-    setError(null);
+    setFailed(false);
     setBusy(true);
     try {
       const res = await fetch(`${MODAL_API_URL}/api/listen-sessions`, {
@@ -50,16 +50,13 @@ export default function PromptsPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(
-          typeof data.detail === "string"
-            ? data.detail
-            : `session failed (${res.status})`,
-        );
+        setFailed(true);
+        return;
       }
       clearHeardSlots(data.id);
       router.push(`/listen/${data.id}`);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+    } catch {
+      setFailed(true);
     } finally {
       setBusy(false);
     }
@@ -94,7 +91,7 @@ export default function PromptsPage() {
         <button className="btn" type="submit" disabled={busy || !canSubmit}>
           {busy ? "生成を開始…" : "三曲を生成して聴く"}
         </button>
-        {error ? <p className="err">{error}</p> : null}
+        {failed ? <p className="err">うまくいかなかった。もう一度試して。</p> : null}
       </form>
     </main>
   );

@@ -48,12 +48,33 @@ def verify_user(access_token: str) -> dict[str, Any]:
     return {"id": user.user.id, "email": email}
 
 
-def create_participant(label: str) -> dict[str, Any]:
+def _normalize_label(label: str) -> str:
     cleaned = label.strip()
     if not cleaned:
         raise ValueError("label required")
     if len(cleaned) > 64:
         raise ValueError("label too long")
+    return cleaned
+
+
+def get_participant_by_label(label: str) -> dict[str, Any] | None:
+    cleaned = _normalize_label(label)
+    sb = _supabase()
+    row = (
+        sb.table("participants")
+        .select("*")
+        .eq("label", cleaned)
+        .order("created_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    if not row.data:
+        return None
+    return row.data[0]
+
+
+def create_participant(label: str) -> dict[str, Any]:
+    cleaned = _normalize_label(label)
     sb = _supabase()
     row = (
         sb.table("participants")
@@ -61,6 +82,14 @@ def create_participant(label: str) -> dict[str, Any]:
         .execute()
     )
     return row.data[0]
+
+
+def ensure_participant(label: str) -> dict[str, Any]:
+    """同じ label なら既存行を返す（新規は insert）。"""
+    existing = get_participant_by_label(label)
+    if existing is not None:
+        return existing
+    return create_participant(label)
 
 
 def get_participant(participant_id: str) -> dict[str, Any] | None:
@@ -75,6 +104,21 @@ def get_participant(participant_id: str) -> dict[str, Any] | None:
     if not row.data:
         return None
     return row.data[0]
+
+
+def get_latest_listen_session_id(participant_id: str) -> str | None:
+    sb = _supabase()
+    row = (
+        sb.table("listen_sessions")
+        .select("id")
+        .eq("participant_id", participant_id)
+        .order("created_at", desc=True)
+        .limit(1)
+        .execute()
+    )
+    if not row.data:
+        return None
+    return row.data[0]["id"]
 
 
 def create_generation(

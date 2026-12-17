@@ -1,62 +1,49 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { useParams, useRouter } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
 import { loadParticipant } from "@/lib/participant";
 import { loadHeardSlots } from "@/lib/listenProgress";
 import type { ListenSessionDetail } from "@/lib/types";
 
 export default function ListenContinuePage() {
-  return (
-    <Suspense
-      fallback={
-        <main className="page-narrow">
-          <p className="lede">読み込み中…</p>
-        </main>
-      }
-    >
-      <ListenContinueInner />
-    </Suspense>
-  );
-}
-
-function ListenContinueInner() {
   const router = useRouter();
   const params = useParams<{ sessionId: string }>();
-  const search = useSearchParams();
   const sessionId = params.sessionId;
-  const fromSlot = Math.min(
-    2,
-    Math.max(0, Number(search.get("from") || "0") || 0),
-  );
-
   const [detail, setDetail] = useState<ListenSessionDetail | null>(null);
   const [heard, setHeard] = useState<number[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
 
   const refresh = useCallback(async () => {
     const res = await fetch(`${MODAL_API_URL}/api/listen-sessions/${sessionId}`);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(
-        typeof data.detail === "string"
-          ? data.detail
-          : `load failed (${res.status})`,
-      );
+      throw new Error("load failed");
     }
     setDetail(data as ListenSessionDetail);
     setHeard(loadHeardSlots(sessionId));
+    setFailed(false);
   }, [sessionId]);
 
   const done = heard.length >= 3;
 
   const nextReadySlot = useMemo(() => {
     if (!detail) return null;
+    const heardSet = new Set(heard.map((n) => Number(n)));
     const candidate = detail.slots
-      .filter((s) => s.status === "ready" && !heard.includes(s.slot))
-      .sort((a, b) => a.slot - b.slot)[0];
-    return candidate ? candidate.slot : null;
+      .filter((s) => {
+        const slot = Number(s.slot);
+        return (
+          s.status === "ready" &&
+          Number.isInteger(slot) &&
+          slot >= 0 &&
+          slot <= 2 &&
+          !heardSet.has(slot)
+        );
+      })
+      .sort((a, b) => Number(a.slot) - Number(b.slot))[0];
+    return candidate ? Number(candidate.slot) : null;
   }, [detail, heard]);
 
   useEffect(() => {
@@ -69,10 +56,8 @@ function ListenContinueInner() {
     (async () => {
       try {
         await refresh();
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : String(err));
-        }
+      } catch {
+        if (!cancelled) setFailed(true);
       }
     })();
     const timer = window.setInterval(() => {
@@ -84,10 +69,10 @@ function ListenContinueInner() {
     };
   }, [refresh, router, sessionId]);
 
-  if (error) {
+  if (failed) {
     return (
       <main className="page-narrow">
-        <p className="err">{error}</p>
+        <p className="err">うまくいかなかった。もう一度試して。</p>
       </main>
     );
   }
@@ -98,7 +83,7 @@ function ListenContinueInner() {
       <p className="lede">
         {done
           ? "三曲の再生が終わった。"
-          : `一曲聞き終わった（枠 ${fromSlot + 1}）。次の曲の聴取フォームへ戻る。`}
+          : "一曲聞き終わった。次の曲はボタンから。"}
       </p>
       <div className="panel stack">
         {done ? (
@@ -112,9 +97,7 @@ function ListenContinueInner() {
         ) : (
           <>
             {nextReadySlot === null ? (
-              <p className="muted">
-                次に聴ける曲がまだ生成中。1曲でもできたらボタンが押せる。
-              </p>
+              <p className="muted">少々お待ちください。</p>
             ) : null}
             <button
               type="button"
@@ -124,7 +107,7 @@ function ListenContinueInner() {
                 router.push(`/listen/${sessionId}?slot=${nextReadySlot}`)
               }
             >
-              聴取フォームへ戻る
+              次の曲へ
             </button>
           </>
         )}

@@ -5,8 +5,6 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
-import sys
-import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -50,22 +48,32 @@ def resolve_soundfont() -> Path:
 
 
 def midi_to_wav(midi_path: Path, wav_path: Path) -> Path:
-    midi_path = Path(midi_path)
-    wav_path = Path(wav_path)
+    """FluidSynth 2.x: options (-F/-r) を soundfont/midi より前に置く。"""
+    midi_path = Path(midi_path).resolve()
+    wav_path = Path(wav_path).resolve()
     wav_path.parent.mkdir(parents=True, exist_ok=True)
+    if not midi_path.is_file():
+        raise FileNotFoundError(f"MIDI がありません: {midi_path}")
+
     fs = find_fluidsynth()
-    sf = resolve_soundfont()
+    sf = resolve_soundfont().resolve()
+    # testMad/scripts/midi_to_wav.py と同じ順
     cmd = [
         fs,
         "-ni",
-        str(sf),
-        str(midi_path),
         "-F",
         str(wav_path),
         "-r",
         "44100",
+        str(sf),
+        str(midi_path),
     ]
-    subprocess.run(cmd, check=True, capture_output=True)
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        detail = (proc.stderr or proc.stdout or "").strip()
+        raise RuntimeError(
+            f"fluidsynth failed ({proc.returncode}): {detail[-800:] or 'no output'}"
+        )
     if not wav_path.is_file():
         raise RuntimeError(f"WAV が書けませんでした: {wav_path}")
     return wav_path

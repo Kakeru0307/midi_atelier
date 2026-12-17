@@ -16,7 +16,8 @@ from job_pipeline import (
     LOCAL_MIDI,
     create_generation,
     create_listen_session,
-    create_participant,
+    ensure_participant,
+    get_latest_listen_session_id,
     get_listen_session,
     get_participant,
     run_generation_job,
@@ -80,12 +81,17 @@ def _enqueue_listen_job(
 @app.post("/api/participants")
 def participants_create(body: ParticipantBody):
     try:
-        row = create_participant(body.label)
+        row = ensure_participant(body.label)
+        active_session_id = get_latest_listen_session_id(row["id"])
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=500, detail=f"participant create failed: {exc}") from exc
-    return {"id": row["id"], "label": row["label"]}
+    return {
+        "id": row["id"],
+        "label": row["label"],
+        "active_session_id": active_session_id,
+    }
 
 
 @app.post("/api/listen-sessions")

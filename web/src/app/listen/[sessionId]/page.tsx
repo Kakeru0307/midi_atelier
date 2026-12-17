@@ -34,20 +34,23 @@ function ListenPageInner() {
 
   const [detail, setDetail] = useState<ListenSessionDetail | null>(null);
   const [heard, setHeard] = useState<number[]>([]);
-  const [error, setError] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [pickedSlot, setPickedSlot] = useState<number | null>(slotIndex);
+  const finishingRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    setPickedSlot(slotIndex);
+  }, [slotIndex]);
 
   const refresh = useCallback(async () => {
     const res = await fetch(`${MODAL_API_URL}/api/listen-sessions/${sessionId}`);
-    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      throw new Error(
-        typeof data.detail === "string"
-          ? data.detail
-          : `load failed (${res.status})`,
-      );
+      throw new Error("load failed");
     }
-    setDetail(data as ListenSessionDetail);
+    const data = (await res.json()) as ListenSessionDetail;
+    setDetail(data);
+    setFailed(false);
   }, [sessionId]);
 
   useEffect(() => {
@@ -56,14 +59,13 @@ function ListenPageInner() {
       return;
     }
     setHeard(loadHeardSlots(sessionId));
+    finishingRef.current = false;
     let cancelled = false;
     (async () => {
       try {
         await refresh();
-      } catch (err) {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : String(err));
-        }
+      } catch {
+        if (!cancelled) setFailed(true);
       }
     })();
     const timer = window.setInterval(() => {
@@ -75,37 +77,61 @@ function ListenPageInner() {
     };
   }, [refresh, router, sessionId]);
 
-  // 1本でも ready なら、未聴取の ready 枠へ先に飛ばす
+  const goContinue = useCallback(
+    (fromSlot: number) => {
+      if (finishingRef.current) return;
+      finishingRef.current = true;
+      const nextHeard = markHeardSlot(sessionId, fromSlot);
+      setHeard(nextHeard);
+      router.replace(`/listen/${sessionId}/continue?from=${fromSlot}`);
+    },
+    [router, sessionId],
+  );
+
+  // slot 未指定: 未聴取の ready を state+URL で確定。曲間の自動送りはしない
   useEffect(() => {
-    if (!detail) return;
+    if (!detail || finishingRef.current) return;
     const heardNow = loadHeardSlots(sessionId);
-    const readyUnheard = detail.slots
-      .filter((s) => s.status === "ready" && !heardNow.includes(s.slot))
-      .sort((a, b) => a.slot - b.slot);
+    const active = pickedSlot;
 
-    if (readyUnheard.length === 0) return;
-
-    const current =
-      slotIndex === null
-        ? null
-        : detail.slots.find((s) => s.slot === slotIndex) ?? null;
-    const currentOk =
-      current &&
-      current.status === "ready" &&
-      !heardNow.includes(current.slot);
-
-    if (currentOk) return;
-
-    const target = readyUnheard[0].slot;
-    if (slotIndex !== target) {
-      router.replace(`/listen/${sessionId}?slot=${target}`);
+    if (active !== null) {
+      if (heardNow.includes(active)) {
+        router.replace(`/listen/${sessionId}/continue?from=${active}`);
+      }
+      return;
     }
-  }, [detail, router, sessionId, slotIndex]);
+
+    const readyUnheard = detail.slots
+      .filter((s) => {
+        const slot = Number(s.slot);
+        return (
+          s.status === "ready" &&
+          Number.isInteger(slot) &&
+          slot >= 0 &&
+          slot <= 2 &&
+          !heardNow.includes(slot)
+        );
+      })
+      .sort((a, b) => Number(a.slot) - Number(b.slot));
+
+    if (readyUnheard.length > 0) {
+      const target = Number(readyUnheard[0].slot);
+      setPickedSlot(target);
+      router.replace(`/listen/${sessionId}?slot=${target}`);
+      return;
+    }
+
+    if (heardNow.length > 0) {
+      router.replace(`/listen/${sessionId}/continue`);
+    }
+  }, [detail, router, sessionId, pickedSlot]);
 
   const slot: ListenSlot | null = useMemo(() => {
-    if (!detail || slotIndex === null) return null;
-    return detail.slots.find((s) => s.slot === slotIndex) ?? null;
-  }, [detail, slotIndex]);
+    if (!detail || pickedSlot === null) return null;
+    return (
+      detail.slots.find((s) => Number(s.slot) === pickedSlot) ?? null
+    );
+  }, [detail, pickedSlot]);
 
   const heardCount = heard.length;
   const wavUrl =
@@ -113,18 +139,16 @@ function ListenPageInner() {
       ? `${MODAL_API_URL}/api/generations/${slot.id}/wav`
       : null;
 
-  function onEnded() {
-    if (slotIndex === null) return;
-    const nextHeard = markHeardSlot(sessionId, slotIndex);
-    setHeard(nextHeard);
-    router.push(`/listen/${sessionId}/continue?from=${slotIndex}`);
+  function onAudioReady(el: HTMLAudioElement | null) {
+    audioRef.current = el;
+    if (el) el.volume = 0.5;
   }
 
-  if (error) {
+  if (failed) {
     return (
       <main className="page-narrow">
         <h1 className="page-title">聴取</h1>
-        <p className="err">{error}</p>
+        <p className="err">うまくいかなかった。もう一度試して。</p>
       </main>
     );
   }
@@ -138,22 +162,11 @@ function ListenPageInner() {
     );
   }
 
-  const anyReady = detail.slots.some(
-    (s) => s.status === "ready" && !heard.includes(s.slot),
-  );
-
   if (!slot || slot.status !== "ready") {
     return (
       <main className="page-narrow">
         <h1 className="page-title">聴取</h1>
-        <p className="lede">
-          {anyReady
-            ? "準備できた曲へ移動中…"
-            : "1曲でもできたらすぐ聴ける。生成完了を待っている…"}
-        </p>
-        <p className="muted">
-          ready {detail.slots.filter((s) => s.status === "ready").length} / 3
-        </p>
+        <p className="lede">少々お待ちください。</p>
       </main>
     );
   }
@@ -167,15 +180,40 @@ function ListenPageInner() {
       <div className="panel stack">
         {wavUrl ? (
           <audio
-            ref={audioRef}
+            ref={onAudioReady}
             key={slot.id}
             controls
             autoPlay
+            preload="auto"
             src={wavUrl}
-            onEnded={onEnded}
+            onLoadedMetadata={(e) => {
+              e.currentTarget.volume = 0.5;
+            }}
+            onTimeUpdate={(e) => {
+              const a = e.currentTarget;
+              if (
+                Number.isFinite(a.duration) &&
+                a.duration > 0 &&
+                a.currentTime >= a.duration - 0.35
+              ) {
+                if (pickedSlot !== null) goContinue(pickedSlot);
+              }
+            }}
+            onEnded={() => {
+              if (pickedSlot !== null) goContinue(pickedSlot);
+            }}
           />
         ) : null}
-        <p className="muted">最後まで再生すると、次の画面へ進む。</p>
+        <p className="muted">最後まで再生するか、下のボタンで待機画面へ進む。</p>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            if (pickedSlot !== null) goContinue(pickedSlot);
+          }}
+        >
+          聞き終わった
+        </button>
       </div>
     </main>
   );
