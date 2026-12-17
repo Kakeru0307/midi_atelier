@@ -334,10 +334,10 @@ a {
 }
 
 .stand-stage-scroll .score-sheet {
-  /* 左右対称＝中央の小節線が三脚の棒（台の中心）と同一ライン */
-  left: 10%;
-  right: 10%;
-  top: -6%;
+  /* 枠内（viewBox 640×400 の開口 72–568 × 108–304）に固定。台と一緒に縮む */
+  left: 12%;
+  right: 12%;
+  top: 27%;
   bottom: 24%;
   --staff-gap: 7px;
   --system-gap: 0.35rem;
@@ -759,9 +759,9 @@ a {
     transform: none;
   }
   .stand-stage-scroll .score-sheet {
-    left: 10%;
-    right: 10%;
-    top: -6%;
+    left: 12%;
+    right: 12%;
+    top: 27%;
     bottom: 24%;
     --staff-gap: 8px;
     --system-gap: 0.45rem;
@@ -822,11 +822,7 @@ a {
   }
 
   .stand-stage-scroll .score-sheet {
-    left: 8%;
-    right: 8%;
-    top: 6%;
-    bottom: 12%;
-    padding: 0.55rem 0.5rem 0.45rem;
+    padding: 0.45rem 0.45rem 0.35rem;
     --system-gap: 0.4rem;
   }
 
@@ -860,24 +856,12 @@ a {
     margin-bottom: 0.25rem;
   }
 
-  .stand-stage-scroll .btn.score-pick-on-lip {
-    right: 6%;
-    top: 73%;
-    width: 2.7rem;
-    height: 3.3rem;
-    min-width: 2.5rem;
-    min-height: 3rem;
-  }
 }
 
 @media (max-width: 520px) {
   .desk-rack { transform: none; }
   .score-sheet {
-    left: 9%;
-    right: 9%;
-    top: 22%;
-    bottom: 18%;
-    padding: 0.75rem 0.85rem 0.7rem;
+    padding: 0.4rem 0.4rem 0.3rem;
     transform: none;
   }
   .score-prompt {
@@ -1123,13 +1107,11 @@ a {
   right: 11%;
   top: 76%;
   z-index: 6;
-  /* 台（desk-rig）幅に連動。画面が変われば台と一緒に伸縮 */
-  width: 4.8cqi;
-  height: 5.85cqi;
-  min-width: 2rem;
-  min-height: 2.45rem;
-  max-width: 5.2rem;
-  max-height: 6.3rem;
+  /* 棚の厚み（台の高さの 8%）に合わせて、台と一緒に伸縮する */
+  width: 5.2cqi;
+  height: 6.4cqi;
+  min-width: 0;
+  min-height: 0;
   padding: 0;
   display: inline-flex;
   align-items: center;
