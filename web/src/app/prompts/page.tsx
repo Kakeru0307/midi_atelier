@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
+import { clearHeardSlots } from "@/lib/listenProgress";
 import { loadParticipant } from "@/lib/participant";
 
 const EMPTY = ["", "", "", "", "", ""];
@@ -55,6 +56,7 @@ export default function PromptsPage() {
             : `session failed (${res.status})`,
         );
       }
+      clearHeardSlots(data.id);
       router.push(`/listen/${data.id}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));

@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
 import { loadParticipant } from "@/lib/participant";
+import { loadHeardSlots, markHeardSlot } from "@/lib/listenProgress";
 import type { ListenSessionDetail, ListenSlot } from "@/lib/types";
 
 export default function ListenPage() {
@@ -25,12 +26,14 @@ function ListenPageInner() {
   const params = useParams<{ sessionId: string }>();
   const search = useSearchParams();
   const sessionId = params.sessionId;
-  const slotIndex = Math.min(
-    2,
-    Math.max(0, Number(search.get("slot") || "0") || 0),
-  );
+  const slotParam = search.get("slot");
+  const slotIndex =
+    slotParam === null || slotParam === ""
+      ? null
+      : Math.min(2, Math.max(0, Number(slotParam) || 0));
 
   const [detail, setDetail] = useState<ListenSessionDetail | null>(null);
+  const [heard, setHeard] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -52,6 +55,7 @@ function ListenPageInner() {
       router.replace("/login");
       return;
     }
+    setHeard(loadHeardSlots(sessionId));
     let cancelled = false;
     (async () => {
       try {
@@ -64,24 +68,55 @@ function ListenPageInner() {
     })();
     const timer = window.setInterval(() => {
       void refresh().catch(() => undefined);
-    }, 2500);
+    }, 1500);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [refresh, router]);
+  }, [refresh, router, sessionId]);
+
+  // 1本でも ready なら、未聴取の ready 枠へ先に飛ばす
+  useEffect(() => {
+    if (!detail) return;
+    const heardNow = loadHeardSlots(sessionId);
+    const readyUnheard = detail.slots
+      .filter((s) => s.status === "ready" && !heardNow.includes(s.slot))
+      .sort((a, b) => a.slot - b.slot);
+
+    if (readyUnheard.length === 0) return;
+
+    const current =
+      slotIndex === null
+        ? null
+        : detail.slots.find((s) => s.slot === slotIndex) ?? null;
+    const currentOk =
+      current &&
+      current.status === "ready" &&
+      !heardNow.includes(current.slot);
+
+    if (currentOk) return;
+
+    const target = readyUnheard[0].slot;
+    if (slotIndex !== target) {
+      router.replace(`/listen/${sessionId}?slot=${target}`);
+    }
+  }, [detail, router, sessionId, slotIndex]);
 
   const slot: ListenSlot | null = useMemo(() => {
-    if (!detail) return null;
+    if (!detail || slotIndex === null) return null;
     return detail.slots.find((s) => s.slot === slotIndex) ?? null;
   }, [detail, slotIndex]);
 
+  const heardCount = heard.length;
   const wavUrl =
     slot?.status === "ready"
       ? `${MODAL_API_URL}/api/generations/${slot.id}/wav`
       : null;
 
   function onEnded() {
+    if (slotIndex === null) return;
+    const nextHeard = markHeardSlot(sessionId, slotIndex);
+    setHeard(nextHeard);
     router.push(`/listen/${sessionId}/continue?from=${slotIndex}`);
   }
 
@@ -94,7 +129,7 @@ function ListenPageInner() {
     );
   }
 
-  if (!detail || !slot) {
+  if (!detail) {
     return (
       <main className="page-narrow">
         <h1 className="page-title">聴取</h1>
@@ -103,12 +138,34 @@ function ListenPageInner() {
     );
   }
 
+  const anyReady = detail.slots.some(
+    (s) => s.status === "ready" && !heard.includes(s.slot),
+  );
+
+  if (!slot || slot.status !== "ready") {
+    return (
+      <main className="page-narrow">
+        <h1 className="page-title">聴取</h1>
+        <p className="lede">
+          {anyReady
+            ? "準備できた曲へ移動中…"
+            : "1曲でもできたらすぐ聴ける。生成完了を待っている…"}
+        </p>
+        <p className="muted">
+          ready {detail.slots.filter((s) => s.status === "ready").length} / 3
+        </p>
+      </main>
+    );
+  }
+
   return (
     <main className="page-narrow">
-      <h1 className="page-title">聴取 {slotIndex + 1} / 3</h1>
+      <h1 className="page-title">
+        聴取 {heardCount + 1} / 3
+      </h1>
       <p className="lede">{slot.text}</p>
       <div className="panel stack">
-        {slot.status === "ready" && wavUrl ? (
+        {wavUrl ? (
           <audio
             ref={audioRef}
             key={slot.id}
@@ -117,16 +174,8 @@ function ListenPageInner() {
             src={wavUrl}
             onEnded={onEnded}
           />
-        ) : slot.status === "failed" ? (
-          <p className="err">
-            この枠は失敗し、別の文で差し替え中…（{slot.error || "error"}）
-          </p>
-        ) : (
-          <p className="lede">生成中（{slot.status}）… 完了まで待つ。</p>
-        )}
-        <p className="muted">
-          最後まで再生すると、次の画面へ進む。
-        </p>
+        ) : null}
+        <p className="muted">最後まで再生すると、次の画面へ進む。</p>
       </div>
     </main>
   );

@@ -4,6 +4,7 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
 import { loadParticipant } from "@/lib/participant";
+import { loadHeardSlots } from "@/lib/listenProgress";
 import type { ListenSessionDetail } from "@/lib/types";
 
 export default function ListenContinuePage() {
@@ -29,10 +30,9 @@ function ListenContinueInner() {
     2,
     Math.max(0, Number(search.get("from") || "0") || 0),
   );
-  const nextSlot = fromSlot + 1;
-  const done = nextSlot > 2;
 
   const [detail, setDetail] = useState<ListenSessionDetail | null>(null);
+  const [heard, setHeard] = useState<number[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
@@ -46,13 +46,25 @@ function ListenContinueInner() {
       );
     }
     setDetail(data as ListenSessionDetail);
+    setHeard(loadHeardSlots(sessionId));
   }, [sessionId]);
+
+  const done = heard.length >= 3;
+
+  const nextReadySlot = useMemo(() => {
+    if (!detail) return null;
+    const candidate = detail.slots
+      .filter((s) => s.status === "ready" && !heard.includes(s.slot))
+      .sort((a, b) => a.slot - b.slot)[0];
+    return candidate ? candidate.slot : null;
+  }, [detail, heard]);
 
   useEffect(() => {
     if (!loadParticipant()) {
       router.replace("/login");
       return;
     }
+    setHeard(loadHeardSlots(sessionId));
     let cancelled = false;
     (async () => {
       try {
@@ -63,21 +75,14 @@ function ListenContinueInner() {
         }
       }
     })();
-    if (done) return;
     const timer = window.setInterval(() => {
       void refresh().catch(() => undefined);
-    }, 2000);
+    }, 1500);
     return () => {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [done, refresh, router]);
-
-  const nextReady = useMemo(() => {
-    if (done || !detail) return false;
-    const slot = detail.slots.find((s) => s.slot === nextSlot);
-    return slot?.status === "ready";
-  }, [detail, done, nextSlot]);
+  }, [refresh, router, sessionId]);
 
   if (error) {
     return (
@@ -93,7 +98,7 @@ function ListenContinueInner() {
       <p className="lede">
         {done
           ? "三曲の再生が終わった。"
-          : "一曲聞き終わった。次の曲の聴取フォームへ戻る。"}
+          : `一曲聞き終わった（枠 ${fromSlot + 1}）。次の曲の聴取フォームへ戻る。`}
       </p>
       <div className="panel stack">
         {done ? (
@@ -106,15 +111,17 @@ function ListenContinueInner() {
           </button>
         ) : (
           <>
-            {!nextReady ? (
-              <p className="muted">次の曲がまだ生成中。完了するとボタンが押せる。</p>
+            {nextReadySlot === null ? (
+              <p className="muted">
+                次に聴ける曲がまだ生成中。1曲でもできたらボタンが押せる。
+              </p>
             ) : null}
             <button
               type="button"
               className="btn"
-              disabled={!nextReady}
+              disabled={nextReadySlot === null}
               onClick={() =>
-                router.push(`/listen/${sessionId}?slot=${nextSlot}`)
+                router.push(`/listen/${sessionId}?slot=${nextReadySlot}`)
               }
             >
               聴取フォームへ戻る
