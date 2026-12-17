@@ -45,7 +45,15 @@ body {
 body {
   margin: 0;
   color: var(--ink);
-  background: #d7d9d3;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 27px,
+    var(--line-soft) 27px,
+    var(--line-soft) 28px
+  );
+  background-attachment: fixed;
   font-family: var(--font-body), "Noto Sans JP", sans-serif;
   /* サブピクセルで読ませる（Tailwind antialiased は掛けない） */
   -webkit-font-smoothing: auto;
@@ -86,7 +94,8 @@ a {
   gap: 0.75rem;
   padding: 1.1rem 1.5rem;
   border-bottom: 1px solid var(--line);
-  background: #d7d9d3;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(6px);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -136,7 +145,7 @@ a {
   display: grid;
   place-items: center;
   padding: 1.5rem 1rem 3rem;
-  background: #d7d9d3;
+  background: var(--floor);
 }
 
 /* 譜面を大きく。柱〜脚はスクロールで現れる。上余白で全体を下げてはみ出しを収める */
@@ -146,7 +155,7 @@ a {
   min-height: calc(100svh - 4.25rem);
   padding: 4.5rem 0.75rem 4rem;
   overflow: visible;
-  background: #d7d9d3;
+  background: var(--floor);
 }
 
 /* 奥に同じ台＋棒＋三脚（中央直下だと手前に隠れるので左右にずらす） */
