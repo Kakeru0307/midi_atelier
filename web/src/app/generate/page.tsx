@@ -245,7 +245,7 @@ export default function GeneratePage() {
               required
               minLength={2}
               placeholder="夕暮れの港で鳴る、少し速いロック"
-              rows={2}
+              rows={1}
             />
 
             <div className="score-staves" aria-hidden="true" ref={stavesRef}>

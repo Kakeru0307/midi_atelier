@@ -348,13 +348,12 @@ a {
 }
 
 .stand-stage-scroll .score-prompt {
-  min-height: 2.2rem;
-  max-height: 4.2rem;
-  margin-bottom: 0.15rem;
+  max-height: 3.2rem;
+  margin-bottom: 0;
 }
 
 .stand-stage-scroll .score-staves {
-  margin-top: 0.15rem;
+  margin-top: 0.35rem;
   min-height: 0;
   height: 100%;
   overflow: hidden;
@@ -497,9 +496,10 @@ a {
 .score-prompt {
   width: min(100%, 34rem);
   justify-self: center;
-  min-height: 2.8rem;
-  max-height: 6rem;
-  resize: vertical;
+  min-height: 0;
+  max-height: 4.5rem;
+  field-sizing: content;
+  resize: none;
   border: none;
   border-bottom: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   border-radius: 0;
@@ -509,9 +509,9 @@ a {
   font-size: clamp(1.1rem, 2.2vw, 1.45rem);
   font-weight: 700;
   letter-spacing: 0.03em;
-  line-height: 1.4;
+  line-height: 1.35;
   text-align: center;
-  padding: 0.25rem 0.45rem 0.4rem;
+  padding: 0.05rem 0.45rem 0.15rem;
   caret-color: var(--signal);
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
@@ -769,7 +769,6 @@ a {
   }
   .score-prompt {
     font-size: clamp(1.2rem, 1.7vw, 1.5rem);
-    min-height: 3rem;
   }
   .stand-column { height: clamp(7rem, 12vh, 10rem); width: 1.5rem; }
   .stand-stage-scroll .stand-column {
@@ -829,8 +828,7 @@ a {
   .stand-stage-scroll .score-prompt {
     width: 100%;
     font-size: 1rem;
-    min-height: 2.5rem;
-    max-height: 6.5rem;
+    max-height: 4.2rem;
   }
 
   .stand-stage-scroll .score-system {
@@ -867,7 +865,6 @@ a {
   .score-prompt {
     font-size: 1.05rem;
     letter-spacing: 0.02em;
-    min-height: 2.6rem;
   }
   .stand-tripod { height: 3rem; }
 }
