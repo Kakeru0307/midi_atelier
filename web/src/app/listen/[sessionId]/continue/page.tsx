@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
-import { loadParticipant } from "@/lib/participant";
-import { loadHeardSlots } from "@/lib/listenProgress";
+import { clearParticipant, loadParticipant } from "@/lib/participant";
+import { clearHeardSlots, loadHeardSlots } from "@/lib/listenProgress";
 import type { ListenSessionDetail } from "@/lib/types";
 
 export default function ListenContinuePage() {
@@ -77,22 +77,26 @@ export default function ListenContinuePage() {
     );
   }
 
+  function finishAndGoHome() {
+    clearHeardSlots(sessionId);
+    clearParticipant();
+    window.location.assign("/");
+  }
+
   return (
     <main className="page-narrow">
-      <h1 className="page-title">聴取フォームへ</h1>
+      <h1 className="page-title">
+        {done ? "完了" : "聴取フォームへ"}
+      </h1>
       <p className="lede">
         {done
-          ? "三曲の再生が終わった。フォームへの文の入力をお願いします。"
+          ? "ご協力ありがとうございました。"
           : "フォームへの文の入力をお願いします。"}
       </p>
       <div className="panel stack">
         {done ? (
-          <button
-            type="button"
-            className="btn"
-            onClick={() => router.push("/prompts")}
-          >
-            文入力へ戻る
+          <button type="button" className="btn" onClick={finishAndGoHome}>
+            midi atelier ホームへ
           </button>
         ) : (
           <>
