@@ -27,7 +27,7 @@ export default function HomePage() {
           <span className="headline-unit">音を集める。</span>
         </h1>
         <div className="hero-actions">
-          <Link href="/login" className="btn">
+          <Link href="/generate" className="btn">
             ログイン
           </Link>
           <a href="#parts" className="btn-ghost">
@@ -61,7 +61,7 @@ export default function HomePage() {
 
       <section className="landing-cta landing-cta-compact" aria-label="はじめる">
         <h2>文を書く。</h2>
-        <Link href="/login" className="btn">
+        <Link href="/generate" className="btn">
           ログイン
         </Link>
       </section>
