@@ -4,7 +4,7 @@ import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DeskRack } from "@/components/DeskRack";
 import { JobModal } from "@/components/JobModal";
-import { MODAL_API_URL, isAllowedEmail } from "@/lib/config";
+import { apiFetch, isAllowedEmail } from "@/lib/config";
 import { createClient, getSupabaseEnv } from "@/lib/supabase/client";
 
 export default function GeneratePage() {
@@ -84,7 +84,7 @@ export default function GeneratePage() {
 
     try {
       if (asGuest) {
-        const res = await fetch(`${MODAL_API_URL}/api/generate`, {
+        const res = await apiFetch("/api/generate", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -98,9 +98,7 @@ export default function GeneratePage() {
         const { id } = (await res.json()) as { id: string };
         setStatusLabel("生成中…");
         const poll = window.setInterval(async () => {
-          const statusRes = await fetch(
-            `${MODAL_API_URL}/api/generations/${id}/status`,
-          );
+          const statusRes = await apiFetch(`/api/generations/${id}/status`);
           if (!statusRes.ok) return;
           const row = (await statusRes.json()) as { status?: string };
           if (row.status === "ready" || row.status === "failed") {
@@ -118,7 +116,7 @@ export default function GeneratePage() {
         return;
       }
 
-      const res = await fetch(`${MODAL_API_URL}/api/generate`, {
+      const res = await apiFetch("/api/generate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MODAL_API_URL } from "@/lib/config";
+import { apiFetch } from "@/lib/config";
 import { clearHeardSlots } from "@/lib/listenProgress";
 import { loadParticipant } from "@/lib/participant";
 
@@ -40,7 +40,7 @@ export default function PromptsPage() {
     setFailed(false);
     setBusy(true);
     try {
-      const res = await fetch(`${MODAL_API_URL}/api/listen-sessions`, {
+      const res = await apiFetch("/api/listen-sessions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

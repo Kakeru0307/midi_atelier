@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { MODAL_API_URL } from "@/lib/config";
+import { apiFetch } from "@/lib/config";
 import { clearHeardSlots, loadHeardSlots } from "@/lib/listenProgress";
 import { saveParticipant } from "@/lib/participant";
 import type { ListenSessionDetail } from "@/lib/types";
@@ -20,7 +20,7 @@ export default function LoginPage() {
     setFailed(false);
     setBusy(true);
     try {
-      const res = await fetch(`${MODAL_API_URL}/api/participants`, {
+      const res = await apiFetch("/api/participants", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ label: label.trim() }),
@@ -40,9 +40,7 @@ export default function LoginPage() {
       }
 
       let heard = loadHeardSlots(sessionId);
-      const detailRes = await fetch(
-        `${MODAL_API_URL}/api/listen-sessions/${sessionId}`,
-      );
+      const detailRes = await apiFetch(`/api/listen-sessions/${sessionId}`);
       if (!detailRes.ok) {
         go(`/listen/${sessionId}`);
         return;

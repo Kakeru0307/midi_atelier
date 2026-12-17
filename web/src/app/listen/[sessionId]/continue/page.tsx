@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { MODAL_API_URL } from "@/lib/config";
+import { apiFetch } from "@/lib/config";
 import { clearParticipant, loadParticipant } from "@/lib/participant";
 import { clearHeardSlots, loadHeardSlots } from "@/lib/listenProgress";
 import type { ListenSessionDetail } from "@/lib/types";
@@ -16,7 +16,7 @@ export default function ListenContinuePage() {
   const [failed, setFailed] = useState(false);
 
   const refresh = useCallback(async () => {
-    const res = await fetch(`${MODAL_API_URL}/api/listen-sessions/${sessionId}`);
+    const res = await apiFetch(`/api/listen-sessions/${sessionId}`);
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       throw new Error("load failed");

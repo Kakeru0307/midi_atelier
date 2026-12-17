@@ -2,7 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { MODAL_API_URL } from "@/lib/config";
+import { apiFetch, apiUrl } from "@/lib/config";
 import { loadParticipant } from "@/lib/participant";
 import {
   loadHeardSlots,
@@ -49,7 +49,7 @@ function ListenPageInner() {
   }, [slotIndex]);
 
   const refresh = useCallback(async () => {
-    const res = await fetch(`${MODAL_API_URL}/api/listen-sessions/${sessionId}`);
+    const res = await apiFetch(`/api/listen-sessions/${sessionId}`);
     if (!res.ok) {
       throw new Error("load failed");
     }
@@ -141,7 +141,7 @@ function ListenPageInner() {
   const heardCount = heard.length;
   const wavUrl =
     slot?.status === "ready"
-      ? `${MODAL_API_URL}/api/generations/${slot.id}/wav`
+      ? apiUrl(`/api/generations/${slot.id}/wav`)
       : null;
 
   function onAudioReady(el: HTMLAudioElement | null) {
