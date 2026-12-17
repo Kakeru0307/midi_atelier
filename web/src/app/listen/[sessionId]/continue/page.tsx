@@ -82,8 +82,8 @@ export default function ListenContinuePage() {
       <h1 className="page-title">聴取フォームへ</h1>
       <p className="lede">
         {done
-          ? "三曲の再生が終わった。"
-          : "一曲聞き終わった。次の曲はボタンから。"}
+          ? "三曲の再生が終わった。フォームへの文の入力をお願いします。"
+          : "フォームへの文の入力をお願いします。"}
       </p>
       <div className="panel stack">
         {done ? (
