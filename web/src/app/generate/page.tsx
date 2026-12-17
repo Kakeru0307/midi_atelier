@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useRef, useState } from "react";
+import { FormEvent, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DeskRack } from "@/components/DeskRack";
 import { JobModal } from "@/components/JobModal";
@@ -15,7 +15,33 @@ export default function GeneratePage() {
   const [statusLabel, setStatusLabel] = useState("受け付け中…");
   const [error, setError] = useState<string | null>(null);
   const [ready, setReady] = useState(true);
+  const [staffCount, setStaffCount] = useState(3);
   const closeTimer = useRef<number | null>(null);
+  const stavesRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const el = stavesRef.current;
+    if (!el) return;
+    const fit = () => {
+      const styles = getComputedStyle(el);
+      const gap = Number.parseFloat(styles.rowGap || styles.gap) || 0;
+      const probe = el.querySelector<HTMLElement>(".score-system");
+      const staffH = probe?.getBoundingClientRect().height ?? 0;
+      if (staffH < 8) return;
+      const next = Math.max(
+        1,
+        Math.min(
+          16,
+          Math.floor((el.clientHeight + gap) / (staffH + gap)),
+        ),
+      );
+      setStaffCount((prev) => (prev === next ? prev : next));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -222,8 +248,8 @@ export default function GeneratePage() {
               rows={2}
             />
 
-            <div className="score-staves" aria-hidden="true">
-              {[0, 1, 2, 3, 4, 5, 6, 7].map((sys) => (
+            <div className="score-staves" aria-hidden="true" ref={stavesRef}>
+              {Array.from({ length: staffCount }, (_, sys) => (
                 <div
                   key={sys}
                   className={`score-system${sys === 0 ? " score-system-first" : ""}`}
