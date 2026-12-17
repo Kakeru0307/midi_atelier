@@ -43,7 +43,7 @@ export async function apiFetch(path: string, init?: RequestInit): Promise<Respon
 }
 
 /** 公開サイトをスマホで開いたとき、このPCのAPIへ届く入口 */
-export const PHONE_API_URL = "https://halo-damages-extending-probably.trycloudflare.com";
+export const PHONE_API_URL = "https://systematic-radio-possibilities-affecting.trycloudflare.com";
 
 export function isAllowedEmail(email: string | null | undefined): boolean {
   if (!ALLOWED_EMAIL) return false;
