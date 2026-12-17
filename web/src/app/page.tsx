@@ -28,7 +28,7 @@ export default function HomePage() {
         </h1>
         <div className="hero-actions">
           <Link href="/generate" className="btn">
-            ログイン
+            生成
           </Link>
           <a href="#parts" className="btn-ghost">
             編成を見る
@@ -62,7 +62,7 @@ export default function HomePage() {
       <section className="landing-cta landing-cta-compact" aria-label="はじめる">
         <h2>文を書く。</h2>
         <Link href="/generate" className="btn">
-          ログイン
+          生成
         </Link>
       </section>
     </main>
