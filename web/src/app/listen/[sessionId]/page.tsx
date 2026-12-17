@@ -4,7 +4,12 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { MODAL_API_URL } from "@/lib/config";
 import { loadParticipant } from "@/lib/participant";
-import { loadHeardSlots, markHeardSlot } from "@/lib/listenProgress";
+import {
+  loadHeardSlots,
+  loadListenVolume,
+  markHeardSlot,
+  saveListenVolume,
+} from "@/lib/listenProgress";
 import type { ListenSessionDetail, ListenSlot } from "@/lib/types";
 
 export default function ListenPage() {
@@ -142,7 +147,7 @@ function ListenPageInner() {
   function onAudioReady(el: HTMLAudioElement | null) {
     audioRef.current = el;
     if (el) {
-      el.volume = 0.5;
+      el.volume = loadListenVolume();
       el.playbackRate = 1;
     }
   }
@@ -193,8 +198,11 @@ function ListenPageInner() {
             src={wavUrl}
             onContextMenu={(e) => e.preventDefault()}
             onLoadedMetadata={(e) => {
-              e.currentTarget.volume = 0.5;
+              e.currentTarget.volume = loadListenVolume();
               e.currentTarget.playbackRate = 1;
+            }}
+            onVolumeChange={(e) => {
+              saveListenVolume(e.currentTarget.volume);
             }}
             onRateChange={(e) => {
               if (e.currentTarget.playbackRate !== 1) {

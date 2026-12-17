@@ -24,3 +24,26 @@ export function markHeardSlot(sessionId: string, slot: number): number[] {
 export function clearHeardSlots(sessionId: string): void {
   window.localStorage.removeItem(key(sessionId));
 }
+
+const VOLUME_KEY = "ma_listen_volume";
+const DEFAULT_VOLUME = 0.5;
+
+export function loadListenVolume(): number {
+  if (typeof window === "undefined") return DEFAULT_VOLUME;
+  try {
+    const raw = window.localStorage.getItem(VOLUME_KEY);
+    if (raw == null) return DEFAULT_VOLUME;
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return DEFAULT_VOLUME;
+    return Math.min(1, Math.max(0, n));
+  } catch {
+    return DEFAULT_VOLUME;
+  }
+}
+
+export function saveListenVolume(volume: number): void {
+  if (typeof window === "undefined") return;
+  const n = Math.min(1, Math.max(0, Number(volume)));
+  if (!Number.isFinite(n)) return;
+  window.localStorage.setItem(VOLUME_KEY, String(n));
+}
