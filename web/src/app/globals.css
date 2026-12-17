@@ -335,9 +335,9 @@ a {
 
 .stand-stage-scroll .score-sheet {
   /* 枠内（viewBox 640×400 の開口 72–568 × 108–304）に固定。台と一緒に縮む */
-  left: 8%;
-  right: 8%;
-  /* 天のアーチ（頂点 y≈26/400、外枠 x≈52–588）が紙の裏に隠れる */
+  left: 12%;
+  right: 12%;
+  /* 天のアーチ（頂点 y≈26/400）が紙の裏に隠れる高さ */
   top: 4%;
   bottom: 24%;
   --staff-gap: 7px;
@@ -768,8 +768,8 @@ a {
     transform: none;
   }
   .stand-stage-scroll .score-sheet {
-    left: 8%;
-    right: 8%;
+    left: 12%;
+    right: 12%;
     top: 4%;
     bottom: 24%;
     --staff-gap: 8px;
