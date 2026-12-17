@@ -141,7 +141,10 @@ function ListenPageInner() {
 
   function onAudioReady(el: HTMLAudioElement | null) {
     audioRef.current = el;
-    if (el) el.volume = 0.5;
+    if (el) {
+      el.volume = 0.5;
+      el.playbackRate = 1;
+    }
   }
 
   if (failed) {
@@ -183,13 +186,20 @@ function ListenPageInner() {
             ref={onAudioReady}
             key={slot.id}
             controls
-            controlsList="nodownload noplaybackrate"
+            controlsList="nodownload noplaybackrate noremoteplayback"
+            disablePictureInPicture
             autoPlay
             preload="auto"
             src={wavUrl}
             onContextMenu={(e) => e.preventDefault()}
             onLoadedMetadata={(e) => {
               e.currentTarget.volume = 0.5;
+              e.currentTarget.playbackRate = 1;
+            }}
+            onRateChange={(e) => {
+              if (e.currentTarget.playbackRate !== 1) {
+                e.currentTarget.playbackRate = 1;
+              }
             }}
             onTimeUpdate={(e) => {
               const a = e.currentTarget;

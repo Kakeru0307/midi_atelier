@@ -73,8 +73,17 @@ export default function HistoryPage() {
             {row.status === "ready" && urls[row.id] ? (
               <audio
                 controls
-                controlsList="nodownload noplaybackrate"
+                controlsList="nodownload noplaybackrate noremoteplayback"
+                disablePictureInPicture
                 onContextMenu={(e) => e.preventDefault()}
+                onLoadedMetadata={(e) => {
+                  e.currentTarget.playbackRate = 1;
+                }}
+                onRateChange={(e) => {
+                  if (e.currentTarget.playbackRate !== 1) {
+                    e.currentTarget.playbackRate = 1;
+                  }
+                }}
                 src={urls[row.id]}
               >
                 再生
