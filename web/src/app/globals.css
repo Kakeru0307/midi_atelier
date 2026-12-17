@@ -354,10 +354,12 @@ a {
 }
 
 .stand-stage-scroll .score-staves {
-  margin-top: 0.05rem;
+  margin-top: 0.15rem;
   min-height: 0;
   height: 100%;
   overflow: hidden;
+  justify-content: flex-start;
+  gap: 0.7rem;
 }
 
 .stand-stage-scroll .stand-stem {
@@ -582,12 +584,14 @@ a {
 .stand-stage-scroll .score-system {
   flex: 1 1 0;
   min-height: 0;
+  max-height: 2.7rem;
   overflow: hidden;
   --staff-h: 100%;
 }
 
 .stand-stage-scroll .score-staff-svg {
   height: 100%;
+  max-height: 2.7rem;
 }
 
 .stand-stage-scroll .score-clef {
@@ -819,7 +823,7 @@ a {
     left: 8%;
     right: 8%;
     top: 6%;
-    bottom: 24%;
+    bottom: 12%;
     padding: 0.55rem 0.5rem 0.45rem;
     --system-gap: 0.4rem;
   }
@@ -831,8 +835,24 @@ a {
     max-height: 6.5rem;
   }
 
+  .stand-stage-scroll .score-system:nth-child(n + 4) {
+    display: none;
+  }
+
   .stand-stage-scroll .score-system {
-    --staff-h: 100%;
+    flex: 0 0 auto;
+    height: 1.35rem;
+    min-height: 1.35rem;
+    max-height: 1.35rem;
+  }
+
+  .stand-stage-scroll .score-staff-svg {
+    height: 1.35rem;
+    max-height: none;
+  }
+
+  .stand-stage-scroll .score-staves {
+    gap: 0.3rem;
   }
 
   .stand-stage-scroll .stand-stem {

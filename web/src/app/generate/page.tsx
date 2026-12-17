@@ -223,7 +223,7 @@ export default function GeneratePage() {
             />
 
             <div className="score-staves" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((sys) => (
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((sys) => (
                 <div
                   key={sys}
                   className={`score-system${sys === 0 ? " score-system-first" : ""}`}
