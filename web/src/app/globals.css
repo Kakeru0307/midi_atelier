@@ -553,7 +553,7 @@ a {
   width: 100%;
 }
 
-/* ト音記号は五線のG線（下から2本目）に渦の中心が乗る */
+/* ト音記号は最初の五線の上下にはみ出さない */
 .score-clef-wrap {
   position: absolute;
   left: 0.15rem;
@@ -568,12 +568,11 @@ a {
 
 .score-clef {
   color: var(--ink);
-  font-size: 170cqh;
+  font-size: 82cqh;
   line-height: 1;
   font-family: "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif;
   display: block;
-  /* 字形の渦はインク上端から約54%。五線高の75%（G線）へ合わせる */
-  transform: translateY(0.11em);
+  transform: none;
 }
 
 .score-time {
@@ -597,7 +596,7 @@ a {
 }
 
 .stand-stage-scroll .score-system-first {
-  overflow: visible;
+  overflow: hidden;
   container-type: size;
   z-index: 2;
 }
