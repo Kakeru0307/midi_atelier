@@ -340,10 +340,11 @@ a {
   top: -6%;
   bottom: 24%;
   --staff-gap: 7px;
-  --system-gap: 1.05rem;
+  --system-gap: 0.35rem;
   padding: 1.2rem 1.4rem 0.85rem;
   font-size: 1.05em;
-  overflow: visible;
+  overflow: hidden;
+  grid-template-rows: auto auto minmax(0, 1fr);
 }
 
 .stand-stage-scroll .score-prompt {
@@ -354,6 +355,9 @@ a {
 
 .stand-stage-scroll .score-staves {
   margin-top: 0.05rem;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
 }
 
 .stand-stage-scroll .stand-stem {
@@ -576,7 +580,18 @@ a {
 .score-time em { font-style: normal; }
 
 .stand-stage-scroll .score-system {
-  --staff-h: clamp(2.1rem, 3.2vw, 2.7rem);
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  --staff-h: 100%;
+}
+
+.stand-stage-scroll .score-staff-svg {
+  height: 100%;
+}
+
+.stand-stage-scroll .score-clef {
+  font-size: clamp(1rem, 2.4vw, 1.7rem);
 }
 
 .score-staff-svg {
@@ -746,7 +761,7 @@ a {
     top: -6%;
     bottom: 24%;
     --staff-gap: 8px;
-    --system-gap: 1.15rem;
+    --system-gap: 0.45rem;
     padding: 1.25rem 1.5rem 0.9rem;
   }
   .score-prompt {
@@ -817,7 +832,7 @@ a {
   }
 
   .stand-stage-scroll .score-system {
-    --staff-h: clamp(1.25rem, 5.2vw, 1.85rem);
+    --staff-h: 100%;
   }
 
   .stand-stage-scroll .stand-stem {
