@@ -74,7 +74,6 @@ export default function HistoryPage() {
               <audio
                 controls
                 controlsList="nodownload noplaybackrate noremoteplayback"
-                disablePictureInPicture
                 onContextMenu={(e) => e.preventDefault()}
                 onLoadedMetadata={(e) => {
                   e.currentTarget.playbackRate = 1;

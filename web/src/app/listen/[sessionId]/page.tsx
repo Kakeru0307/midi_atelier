@@ -192,7 +192,6 @@ function ListenPageInner() {
             key={slot.id}
             controls
             controlsList="nodownload noplaybackrate noremoteplayback"
-            disablePictureInPicture
             autoPlay
             preload="auto"
             src={wavUrl}
